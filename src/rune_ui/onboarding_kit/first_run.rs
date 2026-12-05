@@ -379,7 +379,7 @@ fn ready_page(p: Paint, s: &Onboard) -> El {
         .child(core)
         .children(ask)
         .child(
-            Button::new("Try dictating again")
+            Button::new(tr("Try dictating again"))
                 .variant(ButtonVariant::Neutral)
                 .on_press(Onboard::jump_to_try)
                 .build_push(p.k)
