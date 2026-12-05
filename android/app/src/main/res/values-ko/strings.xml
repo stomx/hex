@@ -54,7 +54,7 @@
     <string name="home_ready">준비됨</string>
     <string name="home_ready_downloading">준비됨 · 음성 인식 모델 %1$d%%</string>
     <plurals name="home_finish_setup">
-        <item quantity="other">설정 마치기 · %d개 단계</item>
+        <item quantity="other">설정 마치기 · 남은 단계 %d개</item>
     </plurals>
     <string name="home_dictate">받아쓰기 시작</string>
     <string name="home_finish">받아쓰기 완료</string>
