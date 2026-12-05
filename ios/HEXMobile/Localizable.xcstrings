@@ -2327,7 +2327,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "스페이스바를 누르면 오타를 수정합니다"
+            "value" : "스페이스바를 누르면 방금 입력한 단어의 오타를 자동으로 고칩니다"
           }
         },
         "zh-Hans" : {
@@ -4660,7 +4660,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "비하 표현은 절대 추천하지 않습니다"
+            "value" : "혐오·비하 표현은 포함하지 않습니다"
           }
         },
         "zh-Hans" : {
@@ -4932,7 +4932,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "욕설 추천"
+            "value" : "추천 단어에 비속어 포함"
           }
         },
         "zh-Hans" : {
