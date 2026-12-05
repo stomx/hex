@@ -11,6 +11,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 
 @OptIn(ExperimentalTextApi::class)
 internal val inter = FontFamily(*listOf(400, 500, 600, 700).map { w ->
@@ -18,7 +19,11 @@ internal val inter = FontFamily(*listOf(400, 500, 600, 700).map { w ->
         variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 }.toTypedArray())
 
-private fun TextStyle.inInter() = copy(fontFamily = inter, fontFeatureSettings = "tnum")
+// Languages that put spaces between words (Korean) would otherwise wrap between syllables, as the default breaker allows;
+// Phrase keeps a word whole and leaves Latin text breaking as before. Android 13 and later; earlier releases ignore it.
+internal val phraseBreaks = LineBreak(LineBreak.Strategy.Simple, LineBreak.Strictness.Normal, LineBreak.WordBreak.Phrase)
+
+private fun TextStyle.inInter() = copy(fontFamily = inter, fontFeatureSettings = "tnum", lineBreak = phraseBreaks)
 internal val hexTypography = Typography().run {
     copy(
         displayLarge = displayLarge.inInter(),
