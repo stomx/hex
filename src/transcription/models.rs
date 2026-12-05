@@ -259,8 +259,18 @@ pub(crate) fn choices_for_runtime(language: &str) -> Vec<ModelChoice> {
             (SenseVoiceSmall, Fastest),
             (Qwen3Asr17B, MostAccurate),
         ],
-        "yue" | "ko" => &[
+        "yue" => &[
             (Qwen3Asr06B, Recommended),
+            (WhisperLargeV3Turbo, Vocabulary),
+        ],
+        // FLEURS Korean test: Qwen3-ASR 1.7B 4.54% CER against Whisper
+        // turbo's 5.24% and the 0.6B's 5.74%, at Whisper's speed and 2.6
+        // times the 0.6B's download. The 0.6B stays recommended at 2.4 times
+        // that speed. SenseVoice is 5 times faster still but makes 44% more
+        // errors than the 0.6B, so it stays unbadged (Hex's run on an M5 Mac).
+        "ko" => &[
+            (Qwen3Asr06B, Recommended),
+            (Qwen3Asr17B, MostAccurate),
             (WhisperLargeV3Turbo, Vocabulary),
         ],
         // FLEURS Japanese test: Granite Speech 5.0 tied Whisper turbo
@@ -1594,7 +1604,8 @@ mod tests {
     fn weak_qwen_and_parakeet_languages_route_to_stronger_shipped_models() {
         use Recommendation::{Fastest, MostAccurate, Recommended, Vocabulary};
         use TranscriptionModelId::{
-            CohereTranscribe, ParakeetV3, Qwen3Asr06B, SenseVoiceSmall, WhisperLargeV3Turbo,
+            CohereTranscribe, ParakeetV3, Qwen3Asr06B, Qwen3Asr17B, SenseVoiceSmall,
+            WhisperLargeV3Turbo,
         };
         assert_eq!(
             routing("el"),
@@ -1630,15 +1641,21 @@ mod tests {
             routing(AUTO_LANGUAGE),
             [(WhisperLargeV3Turbo, Recommended), (Qwen3Asr06B, Fastest)]
         );
-        for language in ["yue", "ko"] {
-            assert_eq!(
-                routing(language),
-                [
-                    (Qwen3Asr06B, Recommended),
-                    (WhisperLargeV3Turbo, Vocabulary)
-                ]
-            );
-        }
+        assert_eq!(
+            routing("yue"),
+            [
+                (Qwen3Asr06B, Recommended),
+                (WhisperLargeV3Turbo, Vocabulary)
+            ]
+        );
+        assert_eq!(
+            routing("ko"),
+            [
+                (Qwen3Asr06B, Recommended),
+                (Qwen3Asr17B, MostAccurate),
+                (WhisperLargeV3Turbo, Vocabulary)
+            ]
+        );
         assert_eq!(
             routing("vi"),
             [
