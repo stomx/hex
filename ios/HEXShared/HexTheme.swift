@@ -35,16 +35,23 @@ enum HexTheme {
         return String(format: "%d:%02d", clamped / 60, clamped % 60)
     }
 
-    static func formatRemaining(_ seconds: TimeInterval) -> String {
+    /// The warm microphone's time left: "1:29" under a minute and a half, then "2m", "15m",
+    /// "1h", "1h 30m" (English; "15분" and "1시간 30분" in Korean), in the language Hex's
+    /// own words are in.
+    static func formatRemaining(_ seconds: TimeInterval, locale: Locale) -> String {
         let clamped = max(0, Int(ceil(seconds)))
         if clamped >= 3600 {
             let mins = (clamped % 3600) / 60
-            return mins == 0 ? "\(clamped / 3600)h" : "\(clamped / 3600)h \(mins)m"
+            return narrowDuration(clamped / 3600 * 3600 + mins * 60, units: [.hours, .minutes], locale: locale)
         }
         if clamped >= 90 {
-            return "\((clamped + 59) / 60)m"
+            return narrowDuration((clamped + 59) / 60 * 60, units: [.minutes], locale: locale)
         }
         return formatClock(TimeInterval(clamped))
+    }
+
+    private static func narrowDuration(_ seconds: Int, units: Set<Duration.UnitsFormatStyle.Unit>, locale: Locale) -> String {
+        Duration.seconds(seconds).formatted(.units(allowed: units, width: .narrow).locale(locale))
     }
 }
 

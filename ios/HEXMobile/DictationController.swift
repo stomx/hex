@@ -350,7 +350,7 @@ final class DictationController {
 
     private func updateWarmSessionRemaining(_ remaining: TimeInterval) {
         rawKeyboardSessionRemaining = remaining
-        let formatted = HexTheme.formatRemaining(remaining)
+        let formatted = HexTheme.formatRemaining(remaining, locale: .hexInterface)
         if keyboardSessionDisplayRemaining != formatted {
             keyboardSessionDisplayRemaining = formatted
         }
