@@ -5,7 +5,7 @@ import UIKit
 @MainActor
 final class KeyboardClockModel: ObservableObject {
     @Published private(set) var recordingText: String = "0:00"
-    @Published private(set) var warmRemainingText: String = "15m"
+    @Published private(set) var warmRemainingText: String = HexTheme.formatRemaining(15 * 60, locale: .hexInterface)
 
     func update(recordingElapsed: TimeInterval?, warmRemaining: TimeInterval?) {
         if let recordingElapsed {
@@ -15,7 +15,7 @@ final class KeyboardClockModel: ObservableObject {
             }
         }
         if let warmRemaining, warmRemaining > 0 {
-            let formatted = HexTheme.formatRemaining(warmRemaining)
+            let formatted = HexTheme.formatRemaining(warmRemaining, locale: .hexInterface)
             if formatted != warmRemainingText {
                 warmRemainingText = formatted
             }
