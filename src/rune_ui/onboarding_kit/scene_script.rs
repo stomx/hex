@@ -13,6 +13,7 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::fixture::{ANSWER_JAY, Take};
+use super::hangul_typing;
 use super::typing::Glyph;
 
 /// Every bundled scene, by file name. A and B swear, so only test and
@@ -821,7 +822,7 @@ impl<'a> Parser<'a> {
                         Some((a, b))
                     }
                 };
-                self.draft.push_str(text);
+                hangul_typing::type_text(&mut self.draft, text);
                 self.ops.push(Op::Type { text, panic });
             }
             "careful" => {
@@ -838,7 +839,7 @@ impl<'a> Parser<'a> {
                             .trim(),
                     )?,
                 };
-                self.draft.push_str(text);
+                hangul_typing::type_text(&mut self.draft, text);
                 self.ops.push(Op::Careful { text, pace });
             }
             "delete" => {
@@ -846,7 +847,8 @@ impl<'a> Parser<'a> {
                 let n: usize = rest
                     .parse()
                     .map_err(|_| format!("`delete` needs a count, found `{rest}`"))?;
-                let have = self.draft.chars().count();
+                // A key press each, and one takes a jamo off a Korean syllable.
+                let have = hangul_typing::backspaces(&self.draft);
                 if n == 0 || n > have {
                     return Err(format!(
                         "can't delete {n}: the draft is `{}` ({have} characters)",
@@ -854,7 +856,7 @@ impl<'a> Parser<'a> {
                     ));
                 }
                 for _ in 0..n {
-                    self.draft.pop();
+                    hangul_typing::backspace(&mut self.draft);
                 }
                 self.ops.push(Op::Delete(n));
             }
