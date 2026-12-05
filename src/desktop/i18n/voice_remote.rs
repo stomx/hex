@@ -107,7 +107,7 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Voice remote", "음성 리모컨"),
-    ("Scroll windows and switch OpenCode sessions silently by voice, with a brief HUD echo and no spoken reply", "음성으로 창을 스크롤하고 OpenCode 세션을 조용히 전환합니다. HUD에 짧게 표시되며 음성 응답은 없습니다"),
+    ("Scroll windows and switch OpenCode sessions silently by voice, with a brief HUD echo and no spoken reply", "음성으로 창을 스크롤하고 OpenCode 세션을 조용히 전환합니다(HUD에만 표시)"),
     ("↑ Scroll", "↑ 스크롤"),
     ("↓ Scroll", "↓ 스크롤"),
     ("⇈ Top", "⇈ 맨 위"),

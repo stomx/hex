@@ -116,9 +116,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Suggest the last session", "마지막 세션 제안"),
-    ("Suggests the session your last capture of the same site, terminal folder, or app went to", "같은 사이트, 터미널 폴더 또는 앱에서 마지막으로 캡처한 내용이 전송된 세션을 제안합니다"),
+    ("Suggests the session your last capture of the same site, terminal folder, or app went to", "같은 사이트·터미널 폴더·앱에서 마지막으로 보낸 세션을 제안합니다"),
     ("Repeat the last send", "마지막 전송 반복"),
-    ("Sends a capture to the session you picked for the same site, terminal folder, or app in the last five minutes", "최근 5분 이내에 같은 사이트, 터미널 폴더 또는 앱에서 선택한 세션으로 캡처를 보냅니다"),
+    ("Sends a capture to the session you picked for the same site, terminal folder, or app in the last five minutes", "최근 5분 안에 같은 사이트·터미널 폴더·앱에서 고른 세션으로 캡처를 보냅니다"),
     ("Same as last", "지난번과 동일"),
     ("Arrow keys pick a session", "화살표 키로 세션 선택"),
     ("Opens a finished capture's top five sessions so the arrow keys and Return send it", "완료된 캡처의 상위 5개 세션을 열어 화살표 키와 Return 키로 보낼 수 있게 합니다"),

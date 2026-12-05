@@ -60,5 +60,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Shortcut pastes a capture", "단축키로 캡처 붙여넣기"),
-    ("Press the Annotate shortcut again to paste a finished capture when its capsule shows Paste", "캡처 캡슐에 붙여넣기가 표시되면 Annotate 단축키를 다시 눌러 완성된 캡처를 붙여넣습니다"),
+    ("Press the Annotate shortcut again to paste a finished capture when its capsule shows Paste", "캡슐에 붙여넣기가 보이면 단축키를 다시 눌러 완성된 캡처를 붙여넣습니다"),
 ];

@@ -158,5 +158,5 @@ pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Couldn't install the skill: {}", "스킬을 설치할 수 없습니다: {}"),
     ("Couldn't link the command-line tool: {}", "명령줄 도구를 연결할 수 없습니다: {}"),
     ("Install agent skill from Annotate", "Annotate에서 에이전트 스킬 설치"),
-    ("Adds an Agents section to the Annotate pane that writes the hex-annotate skill into Claude Code, Codex, OpenCode, or Pi, and on macOS links hex onto PATH", "hex-annotate 스킬을 Claude Code, Codex, OpenCode, Pi에 설치하고 macOS에서는 hex를 PATH에 연결합니다"),
+    ("Adds an Agents section to the Annotate pane that writes the hex-annotate skill into Claude Code, Codex, OpenCode, or Pi, and on macOS links hex onto PATH", "hex-annotate 스킬을 설치합니다: Claude Code, Codex, OpenCode, Pi"),
 ];

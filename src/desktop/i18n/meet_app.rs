@@ -68,5 +68,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Google Meet speaker names", "Google Meet 화자 이름"),
-    ("Name remote speakers in calls you take in the installed Google Meet app, from who its window shows speaking", "설치된 Google Meet 앱의 통화에서 창에 말하는 사람으로 표시된 이름을 원격 화자 이름으로 씁니다"),
+    ("Name remote speakers in calls you take in the installed Google Meet app, from who its window shows speaking", "Google Meet 앱 통화에서 창에 표시된 발언자 이름으로 원격 화자를 구분합니다"),
 ];

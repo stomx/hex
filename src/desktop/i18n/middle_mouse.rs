@@ -54,5 +54,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Middle mouse dictation", "마우스 가운데 버튼 받아쓰기"),
-    ("Hold the middle mouse button for half a second to start dictating hands-free, and again to finish. Escape cancels", "마우스 가운데 버튼을 0.5초 누르면 핸즈프리 받아쓰기를 시작하고, 다시 누르면 끝냅니다. Escape로 취소합니다"),
+    ("Hold the middle mouse button for half a second to start dictating hands-free, and again to finish. Escape cancels", "마우스 가운데 버튼을 0.5초 눌러 핸즈프리 받아쓰기를 시작하고 끝냅니다"),
 ];
