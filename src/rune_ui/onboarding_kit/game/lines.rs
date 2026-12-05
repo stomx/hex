@@ -6,6 +6,8 @@
 use super::super::cards::{ADAM, App, DAX, Notice};
 use super::super::fixture::Take;
 
+mod korean;
+
 /// One message, and the story's answer to it.
 #[derive(Clone, Copy)]
 pub(super) struct Line {
@@ -457,7 +459,16 @@ pub(super) fn nth(seed: u64, n: usize) -> Line {
     let per_cycle = THEMES.len() * 3;
     let order = order(seed, n / per_cycle);
     let within = n % per_cycle;
-    THEMES[order[within / 3]][within % 3]
+    themes()[order[within / 3]][within % 3]
+}
+
+/// The themes in the interface language: the same nine in the same order.
+fn themes() -> &'static [Theme; 9] {
+    if crate::desktop::i18n::is_korean() {
+        &korean::THEMES
+    } else {
+        &THEMES
+    }
 }
 
 /// A seed for a real run: different every time, never the story's 0.
@@ -477,13 +488,31 @@ mod tests {
         let k = rune_theme_opencode::kit(true);
         let width = super::super::super::cards::CARD_W - 2.0 * 14.0 - 32.0 - 10.0;
         let (_, one) = rune::text::measure("M", &[], k.ty.ui, Some(width));
-        let mut keys = std::collections::HashSet::new();
-        for line in THEMES.iter().flatten() {
-            let n = line.notice;
-            let (_, h) = rune::text::measure(n.body, &[], k.ty.ui, Some(width));
-            assert_eq!(h, one, "{:?} wraps", n.body);
-            assert!(keys.insert(n.key), "{} twice", n.key);
-            assert!(!line.demo.text().is_empty());
+        for language in ["en", "ko"] {
+            crate::desktop::i18n::apply(Some(language));
+            let mut keys = std::collections::HashSet::new();
+            for line in themes().iter().flatten() {
+                let n = line.notice;
+                let (_, h) = rune::text::measure(n.body, &[], k.ty.ui, Some(width));
+                assert_eq!(h, one, "{language}: {:?} wraps", n.body);
+                assert!(keys.insert(n.key), "{language}: {} twice", n.key);
+                assert!(!line.demo.text().is_empty());
+            }
+        }
+    }
+
+    #[test]
+    fn the_korean_themes_tell_the_english_ones_in_the_same_order() {
+        for (korean, english) in korean::THEMES.iter().zip(&THEMES) {
+            for (korean, english) in korean.iter().zip(english) {
+                assert_eq!(korean.notice.key, english.notice.key);
+                assert!(korean.notice.app == english.notice.app);
+                assert_eq!(
+                    korean.notice.place.is_some(),
+                    english.notice.place.is_some()
+                );
+                assert_eq!(korean.heat, english.heat);
+            }
         }
     }
 
