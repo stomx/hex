@@ -12,6 +12,7 @@ use rune::{
 
 use super::super::controls::Paint;
 use super::cards::{FIELD_FONT, material};
+use super::scene_language;
 use super::scene_script::Script;
 use super::stories::Onboard;
 
@@ -132,7 +133,12 @@ pub(crate) fn launch_row(p: Paint, s: &Onboard, since: f64) -> El {
                 .color(p.text()),
         )
         .child(el().key("gap").grow(1.0))
-        .child(text("now").key("when").font(k.ty.small).color(p.faint()));
+        .child(
+            text(scene_language::words().now)
+                .key("when")
+                .font(k.ty.small)
+                .color(p.faint()),
+        );
     let bottom = row()
         .key("bottom")
         .w_full()

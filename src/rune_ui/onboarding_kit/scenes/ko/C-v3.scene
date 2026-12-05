@@ -1,0 +1,45 @@
+# C, v3 대조군: 아레나 이전에 승인된 차분한 장면에, 담백한 "Hex 사용" 결말.
+# 영어판 `C-v3.scene`과 같은 명령, 같은 시간입니다.
+
+title   출시 상황실
+group   Jay, 나, 투자자 3명
+boss    Jay cobalt
+lead    투자자들이 기다리고 있습니다. 직접 빠르게 한 번 답해 보세요.
+
+Jay: 투자자분들 전원 입장하셨습니다.
+Jay: 출시 준비 다 끝났죠?
+
+start
+Jay: 지금 물어보시는데요 [0.9]
+type    ㅔㄴ, 다 망쳤습니당 [panic 0-0.75]
+wait    0.4
+delete  1
+wait    0.23
+send    slip meant 네, 다 마쳤습니다
+wait    freeze
+read
+wait    0.8
+
+dots    0.9
+Jay: 네??
+type    아 맙소사 *마쳣 [panic 0.8-1]
+send    meant 아 맙소사 *마쳤
+dots    0.8
+Jay: 마쳤다고요, 망쳤다고요?
+type    넵 [panic 1]
+send
+wait    0.6
+dots
+Jay: 다들 제 화면 보고 계세요 [1.25]
+dots    1.25
+Jay: 짐 싸세요. [1]
+# "아니 제 말은 마쳤다는 거예요", 말이 끊깁니다.
+type    아니 제 말은 마쳤 [panic 1]
+wait    0.12
+end     removed
+
+with
+hex     네, 준비 끝났습니다. 테스트도 다 마쳤으니 진행하세요.
+Jay:    완벽합니다. 다들 박수를 치고 있어요
+score   {hex}, 오타 없이
+typed   타이핑 {secs}, {typos}, 직장 하나.

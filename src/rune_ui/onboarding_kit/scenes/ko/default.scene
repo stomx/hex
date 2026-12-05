@@ -1,0 +1,99 @@
+# 출시되는 장면: 영어판 `default.scene`의 "incontinence"(A)에서 욕설을 뺀 것.
+# 영어판과 같은 명령, 같은 시간으로 쓰고, 말장난과 오타만 한국어에 맞췄습니다.
+# 입력한 글자는 두벌식 자판 기준입니다. 음절은 키 단위(ㅇ, 아, 안)로 쌓이고,
+# `delete`는 입력기처럼 자모를 하나씩 지웁니다.
+
+title   출시 상황실
+group   Jay, 나, 투자자 3명
+boss    Jay cobalt
+side    Priya lilac
+side    Marcus amber
+side    Dana mint
+pill    Jay 발표 중
+lead    투자자들이 기다리고 있습니다. 직접 빠르게 한 번 답해 보세요.
+
+Jay: 투자자분들 전원 입장하셨습니다.
+Jay: 출시 준비 다 끝났죠?
+
+start
+Jay: 지금 물어보시는데요 [0.35]
+# 첫 글자만 치고 마음을 바꿉니다.
+type    ㅈ [panic 0]
+wait    0.45
+delete  1
+wait    0.3
+# "네"의 자모 순서가 바뀌고, "마쳤"에는 받침 ㅇ이 끼어듭니다.
+type    ㅔㄴ, 다 망쳤습니당 [panic 0.05-0.5]
+wait    0.4
+delete  1
+# "망쳤"이 그대로 남은 채, 한 번 더 지우려던 손가락이 Return에 닿습니다.
+wait    0.23
+send    slip meant 네, 다 마쳤습니다
+wait    freeze
+read
+tap     ‼ 0.5
+wait    0.75
+
+Jay: 네?? [0.3]
+type    아 맙소사 *마쳣 [panic 0.75-0.9]
+send    meant 아 맙소사 *마쳤
+tap     ?
+wait    0.2
+
+Jay: 마쳤다고요, 망쳤다고요? [0.4]
+type    마쳤 [panic 0.55-0.6]
+# 멈칫하다가 한 글자씩 되돌립니다.
+wait    0.6
+delete  5
+wait    0.2
+type    넵 [panic 0.5]
+send
+tap     ? ?
+wait    0.3
+
+flare
+Jay: 다들 제 화면 보고 계세요 [0.6]
+type    죄송 방귀 손이 꼬여서 [panic 0.8-0.95]
+send    meant 죄송 방금 손이 꼬여서
+tap     haha 0.35 haha 0.6
+wait    0.35
+
+Jay: 그만 치세요. [0.45]
+# 지금까지 가장 차분한 타이핑.
+careful 정말 실례햇습니다 [pace 0.088]
+autocorrect 실례햇습니다 -> 실금했습니다
+send    meant 정말 실례했습니다
+wait    0.15
+read
+tap     haha haha ‼
+wait    0.15
+
+# 점 세 개, 멈춤, 다시 시작.
+dots    0.5
+wait    0.45
+dots    0.7
+Jay: 짐 싸세요. [0.2]
+tap     👍 0.25 👍 0.45 ❤ 1.15
+wait    0.75
+
+# 팔꿈치가 한/영 키를 쳐서, 이제 한글 대신 영문이 찍힙니다("저 오줌 안 쌌어").
+elbow
+wait    0.3
+type    wj dhwna dks TkTdj [panic 1]
+wait    0.12
+end     removed
+
+with
+hex     네, 준비 끝났습니다. 테스트도 다 마쳤으니 진행하세요.
+tap     ❤ ❤ ‼ 👍
+Jay:    다들 일어나셨어요
+Priya:  지금 4천만 달러 송금합니다
+Marcus: 이렇게 명확한 문장은 처음 봅니다
+Dana:   저 울고 있어요
+status  Jay님이 나를 CEO로 임명했습니다
+Jay:    저는 그만둘게요. 이제 대표님 자리입니다
+pill    내가 발표 중
+rename  대표님 만세
+effect  fireworks
+score   {hex}, 오타 없이, 회사 하나.
+typed   타이핑 {secs}, {typos}, 실금 1회, 직장 하나.

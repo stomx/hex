@@ -11,6 +11,7 @@ use super::super::controls::{KeySize, Paint, key_tray, keycap};
 use super::super::lists::allowed;
 use super::field_text;
 use super::mic::mic_level;
+use super::scene_language;
 use super::typing::Glyph;
 use super::words::live_words;
 
@@ -41,7 +42,7 @@ pub(crate) enum App {
 impl App {
     fn name(self) -> &'static str {
         match self {
-            Self::Messages => "Messages",
+            Self::Messages => super::scene_language::words().messages_app,
             Self::Slack => "Slack",
         }
     }
@@ -137,6 +138,7 @@ pub(crate) fn lines_card_height(n: &Notice, lines: usize) -> f32 {
 
 pub(crate) fn notice(p: Paint, n: &Notice, reply: Reply<'_>, example: bool) -> El {
     let k = p.k;
+    let words = scene_language::words();
     let head = row()
         .key("head")
         .gap(6.0)
@@ -149,13 +151,15 @@ pub(crate) fn notice(p: Paint, n: &Notice, reply: Reply<'_>, example: bool) -> E
         )
         .child(el().key("space").grow(1.0))
         .child(
-            text(if example { "example" } else { "now" })
+            text(if example { words.example } else { words.now })
                 .key("time")
                 .font(k.ty.small)
                 .color(p.faint()),
         );
     let title = match n.place {
-        Some(place) => format!("{} in {place}", n.from),
+        Some(place) => {
+            scene_language::fill(words.from_place, &[("from", n.from), ("place", place)])
+        }
         None => n.from.to_string(),
     };
     let message = col()
@@ -575,7 +579,7 @@ pub(crate) fn carried_bubble(
                 .shrink()
                 .child(bubble.shrink())
                 .child(
-                    text("Read")
+                    text(super::scene_language::words().read)
                         .key("read")
                         .font(k.ty.small_medium)
                         .color(p.muted())

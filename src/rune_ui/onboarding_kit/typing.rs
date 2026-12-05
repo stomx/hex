@@ -13,6 +13,7 @@
 //! the heartbeat, and one focus at each moment.
 
 use super::hangul_typing;
+use super::scene_language;
 use super::scene_script::{self, Ending, Op, Script, Speaker, Wait};
 
 /// Every pause and pace in the scene, in seconds.
@@ -1114,7 +1115,10 @@ fn removed_at(lines: &[Line]) -> Option<f64> {
 
 /// The notice when `who` renames the thread.
 pub(crate) fn renamed(who: &str, name: &str) -> String {
-    format!("{who} named the conversation \u{201c}{name}\u{201d}")
+    scene_language::fill(
+        scene_language::words().renamed,
+        &[("who", who), ("name", name)],
+    )
 }
 
 /// A decaying shake from each `(at, amplitude)` at `hz`.
@@ -1258,7 +1262,14 @@ mod tests {
     #[test]
     fn every_scene_plays_in_its_window_and_scores_what_it_shows() {
         let t = Timing::default();
-        for (name, src) in scene_script::SCENES {
+        let scenes = ["en", "ko"].into_iter().flat_map(|language| {
+            crate::desktop::i18n::apply(Some(language));
+            scene_script::SCENES
+                .iter()
+                .map(|(name, src)| (*name, scene_language::source(name, src)))
+                .collect::<Vec<_>>()
+        });
+        for (name, src) in scenes {
             let problems = validate(src);
             // C and C-plus keep v3's approved 22-second "Without Hex".
             let problems: Vec<_> = problems
@@ -1277,7 +1288,7 @@ mod tests {
                 scene.score_secs(),
                 scene.typos(),
             );
-            let typos = scene_script::counted(scene.typos(), "typo", "typos");
+            let typos = scene_script::counted(scene.typos());
             assert!(
                 !script.with.typed.contains("{typos}") || typed.contains(&typos),
                 "{name}: {typed}"

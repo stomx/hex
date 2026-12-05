@@ -65,6 +65,28 @@ ending at `end`. Each runs 15–18 s, and the first run cuts one short only
 after a reply has gone out, so give it a few replies. They are listed in
 `sketches.rs`, in the order they play.
 
+## Other languages
+
+A scene is one language's jokes and typos, so a language has its own file
+instead of rows in the interface tables: `scenes/ko/<name>.scene` is the
+Korean `<name>.scene`, and any scene a language has no file for plays in
+English. The file is the same script (same commands, same times), written
+for that language: its own jokes, and typos people really make. The list of
+files is `KOREAN` in `scene_language.rs`, and a test checks that each one
+keeps its English scene's commands and times.
+
+Korean is typed on a two-set keyboard, so `type` and `careful` take the
+syllables as they should show and play them key by key, `ㅇ`, `아`, `안`,
+`안ㄴ`, the way an input method does (`hangul_typing.rs`). A `delete` takes
+one jamo off the syllable being composed, so `delete 3` after `안` leaves
+nothing. Type a stray jamo for a typo that really happens (`ㅔㄴ` for `네`,
+or `능즐` for `늦을`). With Caps Lock on (the 한/영 key on a Mac) the same
+keys type Latin letters, so a `type` line after `elbow` can be what the
+Korean keys would have typed in English mode (`dkssud` for `안녕`).
+
+The words around a scene that no file writes (the `Read` receipt, the
+removal notice, the score's units) are `Words` in `scene_language.rs`.
+
 ## Limits and checking
 
 A scene holds at most 18 lines in "Without Hex" (counting yours and the
