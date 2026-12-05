@@ -10,6 +10,12 @@
       "idiom" : "universal",
       "locale" : "zh-Hans",
       "scale" : "3x"
+    },
+    {
+      "filename" : "kept-ko.jpg",
+      "idiom" : "universal",
+      "locale" : "ko",
+      "scale" : "3x"
     }
   ],
   "info" : {
