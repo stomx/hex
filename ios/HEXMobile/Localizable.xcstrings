@@ -2525,6 +2525,26 @@
         }
       }
     },
+    "Allow the microphone in Hex first" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hex에서 먼저 마이크를 허용하세요"
+          }
+        }
+      }
+    },
+    "Hold a little longer to talk" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "말하려면 조금 더 길게 누르세요"
+          }
+        }
+      }
+    },
     "Hex couldn't transcribe that. Try again." : {
       "localizations" : {
         "ko" : {
