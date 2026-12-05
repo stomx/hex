@@ -31,11 +31,11 @@
     <string name="diagnostics_tap_click">클릭</string>
     <string name="diagnostics_tap_tick">틱</string>
     <string name="diagnostics_tap_predefined" formatted="false">%1$s: Android의 %2$s</string>
-    <string name="diagnostics_tap_pulse" formatted="false">%1$s: 이 휴대전화는 Android의 %4$s 효과를 제공하지 않으므로 %3$s %2$d ms 펄스</string>
+    <string name="diagnostics_tap_pulse" formatted="false">%1$s: 이 휴대전화는 Android의 %4$s 효과를 제공하지 않으므로 %3$s %2$d ms 펄스를 사용합니다</string>
     <string name="diagnostics_tap_default_strength">휴대전화 기본 세기로</string>
     <string name="diagnostics_tap_strength" formatted="false">%1$d%% 세기로</string>
-    <string name="diagnostics_pulse">더 강한 펄스</string>
-    <string name="diagnostics_pulse_detail">설정과 상관없이 길고 최대 세기의 펄스</string>
+    <string name="diagnostics_pulse">더 강한 진동</string>
+    <string name="diagnostics_pulse_detail">현재 설정과 관계없이 최대 세기로 길게 진동합니다</string>
     <string name="diagnostics_strip_running">Hex 속도 테스트 실행 중…</string>
     <string name="diagnostics_strip_done">속도 테스트가 완료되었습니다. 탭하여 확인하세요</string>
     <string name="diagnostics_dismiss">닫기</string>

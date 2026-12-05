@@ -7,9 +7,9 @@
     <string name="voice_only_listening">듣는 중…</string>
     <string name="voice_only_unavailable">여기서는 받아쓰기를 시작할 수 없습니다</string>
     <string name="voice_only_back">키보드로 돌아가기</string>
-    <string name="voice_bar_hint">Hex를 탭하여 말하기</string>
+    <string name="voice_bar_hint">Hex를 탭해 말하기</string>
     <string name="voice_bar_show_keyboard">키보드 표시</string>
-    <string name="voice_bar_kept">받아쓰기 대기 중입니다. 입력하려면 키보드를 표시하세요</string>
+    <string name="voice_bar_kept">받아쓴 내용이 대기 중입니다. 입력하려면 키보드를 표시하세요</string>
     <string name="keyboard_note_microphone">마이크를 사용할 수 없습니다. 다시 시도하세요.</string>
     <string name="keyboard_note_transcribe">텍스트로 변환할 수 없습니다. 다시 시도하세요.</string>
     <string name="keyboard_note_no_speech">음성이 감지되지 않았습니다</string>
@@ -49,7 +49,7 @@
     <string name="keyboard_tool_settings">키보드 설정</string>
     <string name="keyboard_tool_undo">자동 수정 실행 취소</string>
     <string name="keyboard_tools_show">키보드 도구 표시</string>
-    <string name="keyboard_tools_hide">추천 표시</string>
+    <string name="keyboard_tools_hide">추천 단어 표시</string>
     <string name="keyboard_next">다음 키보드</string>
     <string name="keyboard_hex">Hex 받아쓰기</string>
     <string name="keyboard_space">스페이스</string>
