@@ -2,6 +2,7 @@
 //! the run destroyed, the best score, and the transcript of what was said.
 
 use super::*;
+use crate::desktop::i18n::{tr_fill, tr_named};
 
 /// How the share card stacks up: its transcript's height (0 for none),
 /// whether that scrolls, whether it's signed, and its whole height.
@@ -41,7 +42,7 @@ fn share_layout(p: Paint, g: &Play) -> ShareLayout {
 fn said_lines(c: &Cleared) -> (String, String) {
     (
         format!("{}: {}", c.notice.from, c.notice.body),
-        format!("You: {}", c.reply),
+        format!("{}: {}", tr("You"), c.reply),
     )
 }
 
@@ -95,13 +96,16 @@ const WHAT_PB: f32 = 19.0;
 fn best_copy(score: Score) -> String {
     let Score { destroyed, best } = score;
     if destroyed > best && best > 0 {
-        format!("New high score · best was {best}")
+        tr_named(
+            "New high score · best was {best}",
+            &[("best", &best.to_string())],
+        )
     } else if destroyed > best {
-        "New high score".to_string()
+        tr("New high score").to_string()
     } else if destroyed == best {
-        "Ties your best".to_string()
+        tr("Ties your best").to_string()
     } else {
-        format!("Your best is {best}")
+        tr_named("Your best is {best}", &[("best", &best.to_string())])
     }
 }
 
@@ -284,9 +288,13 @@ pub(super) fn share<S: 'static>(
                 .key("stats")
                 .h(SHARE_ROWS[3])
                 .gap(12.0)
-                .child(stat("words", words.to_string(), "words said"))
-                .child(stat("keys", keys.to_string(), "keys typed"))
-                .child(stat("time", format!("{secs:.1} s"), "start to finish")),
+                .child(stat("words", words.to_string(), tr("words said")))
+                .child(stat("keys", keys.to_string(), tr("keys typed")))
+                .child(stat(
+                    "time",
+                    tr_fill("{} s", &format!("{secs:.1}")),
+                    tr("start to finish"),
+                )),
         )
         .child(rule("rule-2"))
         .children((layout.said > 0.0).then(|| transcript(p, g, &layout)))
@@ -409,4 +417,24 @@ pub(super) fn share<S: 'static>(
             .child(content)
             .children(flying_number),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_score_line_is_in_the_interface_language() {
+        let line = |destroyed, best| best_copy(Score { destroyed, best });
+        crate::desktop::i18n::apply(Some("en"));
+        assert_eq!(line(9, 5), "New high score · best was 5");
+        assert_eq!(line(9, 0), "New high score");
+        assert_eq!(line(5, 5), "Ties your best");
+        assert_eq!(line(3, 5), "Your best is 5");
+        crate::desktop::i18n::apply(Some("ko"));
+        assert_eq!(line(9, 5), "최고 기록 경신 · 이전 기록 5");
+        assert_eq!(line(5, 5), "최고 기록과 같음");
+        assert_eq!(line(3, 5), "내 최고 기록은 5");
+        assert_eq!(tr_fill("{} s", "12.3"), "12.3초");
+    }
 }
