@@ -18,10 +18,10 @@
     <string name="diagnostics_failed">음성 인식 모델을 불러오지 못했습니다</string>
     <string name="diagnostics_haptics">햅틱</string>
     <string name="diagnostics_haptics_detail">메시지 같은 다른 앱에서 글자를 몇 개 입력한 다음 여기로 돌아오세요.</string>
-    <string name="diagnostics_tick">진동 모터로 탭 재생</string>
+    <string name="diagnostics_tick">진동 모터로 짧은 진동 재생</string>
     <string name="diagnostics_tick_detail">Hex의 설정에 따라 키를 누를 때 재생되는 진동</string>
-    <string name="diagnostics_android_tap">Android 키보드 방식의 탭</string>
-    <string name="diagnostics_android_tap_detail">Android 자체 키보드 탭이며 Android 설정으로 제어됩니다</string>
+    <string name="diagnostics_android_tap">Android 키보드 방식의 진동</string>
+    <string name="diagnostics_android_tap_detail">Android 자체 키보드 진동이며 Android 설정으로 제어됩니다</string>
     <string name="diagnostics_tap_press">키 누름</string>
     <string name="diagnostics_tap_release">길게 누른 키에서 손 뗌</string>
     <string name="diagnostics_tap_start">받아쓰기 시작</string>

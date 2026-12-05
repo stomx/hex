@@ -12,7 +12,7 @@
     <string name="voice_bar_kept">받아쓰기 대기 중입니다. 입력하려면 키보드를 표시하세요</string>
     <string name="keyboard_note_microphone">마이크를 사용할 수 없습니다. 다시 시도하세요.</string>
     <string name="keyboard_note_transcribe">텍스트로 변환할 수 없습니다. 다시 시도하세요.</string>
-    <string name="keyboard_note_no_speech">음성이 들리지 않음</string>
+    <string name="keyboard_note_no_speech">음성이 감지되지 않았습니다</string>
     <string name="keyboard_note_mic_muted">휴대전화가 마이크를 음소거했습니다. 모드와 마이크 접근 설정을 확인하세요</string>
     <string name="keyboard_note_model">음성 인식 모델을 사용할 수 없음</string>
     <string name="keyboard_note_minute">1분 후 중지됨</string>

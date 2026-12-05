@@ -82,7 +82,7 @@
     <string name="dictation_lowercase_detail">모두 소문자로 바꿉니다</string>
     <string name="dictation_format_lists">목록 서식</string>
     <string name="dictation_format_lists_detail">목록을 만들려면 “first, second” 또는 “bullet”이라고 말하세요</string>
-    <string name="dictation_spoken_punctuation">음성 문장 부호</string>
+    <string name="dictation_spoken_punctuation">말로 문장 부호 입력</string>
     <string name="dictation_spoken_punctuation_detail">문장 부호를 입력하려면 “comma” 또는 “question mark”라고 말하세요</string>
     <string name="dictation_end_with_period">마침표로 끝내기</string>
     <string name="dictation_end_with_period_detail">끄면 마지막 마침표는 없애고 ?와 !는 유지합니다</string>
@@ -227,8 +227,8 @@
     <string name="marks_take_fix_space_detail">자동 수정 직후의 마침표나 쉼표는 단어에 붙습니다</string>
     <string name="marks_keep_space">문장 부호 뒤 공백</string>
     <string name="marks_keep_space_detail">추천 단어를 고른 직후의 쉼표나 마침표는 단어에 붙고 한 칸 띄웁니다</string>
-    <string name="hold_click">길게 눌러 열릴 때 클릭</string>
-    <string name="hold_click_detail">햅틱이 켜져 있으면 길게 누른 키의 기호나 악센트가 나타날 때 클릭이 느껴집니다</string>
+    <string name="hold_click">길게 눌러 열릴 때 클릭 진동</string>
+    <string name="hold_click_detail">햅틱이 켜져 있으면 길게 누른 키의 기호나 악센트가 나타날 때 클릭 진동이 느껴집니다</string>
     <string name="slide_ticks">밀 때 틱 진동</string>
     <string name="slide_ticks_detail">햅틱이 켜져 있으면 스페이스바는 글자마다, 삭제는 단어마다 틱 진동이 울립니다</string>
     <string name="closing_quote_takes_space">닫는 따옴표를 앞 단어에 붙임</string>
@@ -261,7 +261,7 @@
     <string name="voice_only_mode">음성 전용 모드</string>
     <string name="voice_only_detail">다른 키보드에서 받아쓰기만 하려고 Hex로 전환했다가 다시 돌아갈 수 있게 합니다</string>
     <string name="speech_requests">앱의 음성 입력 요청에 응답</string>
-    <string name="speech_requests_detail">SwiftKey 같은 다른 키보드의 마이크나 앱이 Android에 음성 입력을 요청하면 Hex가 듣고 텍스트를 돌려보냅니다. 처음에는 Android가 사용할 앱을 묻는데, Hex를 선택하고 “항상”을 누르세요.</string>
+    <string name="speech_requests_detail">SwiftKey 같은 다른 키보드의 마이크나 앱이 Android에 음성 입력을 요청하면 Hex가 듣고 텍스트를 돌려보냅니다. 처음에는 Android가 사용할 앱을 묻는데, Hex를 선택하고 “항상”을 탭하세요.</string>
     <string name="voice_bar_from_menu">Hex 메뉴의 음성 바</string>
     <string name="voice_bar_from_menu_detail">Hex 메뉴에 “음성 전용”을 추가하며, 이를 선택하면 키가 같은 입력란 안의 작은 받아쓰기 바로 접힙니다</string>
     <string name="hex_key_left">왼쪽의 Hex 키</string>
@@ -351,7 +351,7 @@
     <string name="words_skip_unknown_field">이 Hex가 모르는 필드</string>
     <string name="words_skip_hidden">숨은 문자</string>
     <string name="words_skip_no_letters">글자나 숫자 없음</string>
-    <string name="words_skip_too_long">제한보다 김</string>
+    <string name="words_skip_too_long">제한을 넘는 길이</string>
     <string name="words_skip_too_many_words">8단어 초과</string>
     <string name="words_skip_duplicate">파일에 이미 있음</string>
     <string name="words_skip_same_as_term">용어와 같은 표기</string>
