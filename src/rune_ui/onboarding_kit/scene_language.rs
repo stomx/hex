@@ -63,6 +63,8 @@ pub(crate) struct Words {
     pub(crate) from_place: &'static str,
     /// Under your newest message once it has been read.
     pub(crate) read: &'static str,
+    /// The title that slams in as autocorrect swaps a word.
+    pub(crate) slam: &'static str,
     /// The notice when you are cut off: `{boss}` and `{title}`.
     pub(crate) removed: &'static str,
     pub(crate) left: &'static str,
@@ -90,6 +92,7 @@ const ENGLISH: Words = Words {
     example: "example",
     from_place: "{from} in {place}",
     read: "Read",
+    slam: "AUTOCORRECT",
     removed: "{boss} removed you from \u{201c}{title}\u{201d}",
     left: "{boss} left the conversation",
     blocked: "{boss} blocked you",
@@ -112,6 +115,7 @@ const KOREAN_WORDS: Words = Words {
     example: "예시",
     from_place: "{from} · {place}",
     read: "읽음",
+    slam: "자동 수정",
     removed: "{boss}님이 나를 \u{201c}{title}\u{201d} 대화에서 내보냈습니다",
     left: "{boss}님이 대화에서 나갔습니다",
     blocked: "{boss}님이 나를 차단했습니다",

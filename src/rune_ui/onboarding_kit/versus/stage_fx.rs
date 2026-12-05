@@ -5,12 +5,12 @@
 use rune::icon;
 use rune_kit::glyphs;
 
+use super::super::scene_language;
 use super::*;
 
 /// The autocorrect title: how long it takes to land, and how far it shakes.
 const SLAM_IN: f64 = 0.09;
 const SLAM_SHAKE: f32 = 9.0;
-const SLAM_COPY: &str = "AUTOCORRECT";
 
 /// The camera's push in on the draft as autocorrect's slow motion starts,
 /// how much further the hit punches it, and how hard the hit shakes it.
@@ -108,7 +108,7 @@ pub(super) fn slam(p: Paint, s: &Onboard, t: f64) -> Option<El> {
         0.55 * (-(since - SLAM_IN).max(0.0) / 0.07).exp() as f32
             * (since >= SLAM_IN * 0.6) as u8 as f32
     };
-    let title = text(SLAM_COPY.to_string())
+    let title = text(scene_language::words().slam.to_string())
         .key("slam-copy")
         .font(TextStyle::new(52.0, 900.0).lh(56.0).tracking(-1.0))
         .color(k.c.submit_fg);
