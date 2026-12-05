@@ -184,6 +184,22 @@ struct OnboardingLanguageCapsule: View {
     }
 }
 
+/// A sentence with the language chip inside it. Each language puts the chip where its own word
+/// order wants it ("Downloading [English] speech model", "[영어] 음성 인식 모델 다운로드 중"),
+/// so the sentence is one localized format with `marker` where the chip goes, split around it.
+enum OnboardingChipSentence {
+    static let marker = "\u{FFFC}"
+
+    /// The text before and after the chip, trimmed: the row spaces the three pieces itself, and a
+    /// piece that is empty (the chip leads or ends the sentence) is left out. A format without
+    /// the marker shows whole, then the chip.
+    static func parts(of sentence: String) -> (before: String, after: String) {
+        let pieces = sentence.components(separatedBy: marker)
+        let trim = { (text: String) in text.trimmingCharacters(in: .whitespaces) }
+        return (trim(pieces[0]), trim(pieces.dropFirst().joined()))
+    }
+}
+
 struct OnboardingFailure: View {
     let message: String
     let onRetry: () -> Void
