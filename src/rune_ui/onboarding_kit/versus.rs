@@ -371,9 +371,14 @@ pub(super) fn heading(p: Paint, s: &Onboard) -> El {
             .gap(8.0)
             .center_y()
             .transition(Transition::opacity())
-            .child(text("Hold").key("hold").font(LEAD).color(p.muted()))
+            .child(text(tr("Hold")).key("hold").font(LEAD).color(p.muted()))
             .child(keys(p, "keys", &s.caps, s.step() == Step::Hearing))
-            .child(text("and say it.").key("rest").font(LEAD).color(p.muted()))
+            .child(
+                text(tr("and say it."))
+                    .key("rest")
+                    .font(LEAD)
+                    .color(p.muted()),
+            )
     };
     let (key, title, lead) = match s.step() {
         Step::Pick | Step::Started => (
