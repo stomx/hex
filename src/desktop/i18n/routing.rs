@@ -423,7 +423,7 @@ pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Terminal folder, and folders in it", "터미널 폴더와 그 하위 폴더"),
     ("This session, always", "항상 이 세션"),
     ("The project's newest session", "프로젝트의 가장 최근 세션"),
-    ("Queued for {}", "{} 대기 중"),
+    ("Queued for {}", "{} 전송 대기 중"),
     ("Cancel send", "전송 취소"),
     ("queued", "대기 중"),
     ("No annotations yet.", "아직 주석이 없습니다."),

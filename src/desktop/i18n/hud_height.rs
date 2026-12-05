@@ -149,9 +149,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("HUD height", "HUD 높이"),
-    ("Choose how high the dictation HUD sits above the Dock when it's at the bottom", "Dock이 아래쪽에 있을 때 받아쓰기 HUD가 Dock 위로 얼마나 높이 표시될지 선택합니다"),
+    ("Choose how high the dictation HUD sits above the Dock when it's at the bottom", "받아쓰기 HUD를 화면 아래쪽에 둘 때 Dock 위로 얼마나 높이 표시할지 선택합니다"),
     ("Height", "높이"),
-    ("{} pt", "{}pt"),
+    ("{} pt", "{} pt"),
     ("Lower", "낮추기"),
     ("Raise", "높이기"),
     ("Indicator follows mouse", "표시기가 마우스를 따라감"),
