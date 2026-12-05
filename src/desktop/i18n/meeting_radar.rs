@@ -144,7 +144,7 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Meeting radar", "회의 레이더"),
-    ("Mute call audio to your ears while Hex keeps transcribing, and tap your shoulder when someone mentions your watched names or topics", "내 쪽 통화 소리만 음소거하고 Hex가 계속 텍스트로 변환하며, 지켜보는 이름이나 주제가 나오면 알려 줍니다"),
+    ("Mute call audio to your ears while Hex keeps transcribing, and tap your shoulder when someone mentions your watched names or topics", "내 쪽 통화 소리를 음소거해도 계속 변환하고, 지켜보는 이름·주제가 나오면 알립니다"),
     ("Watch terms", "지켜볼 이름·주제"),
     ("Comma-separated names or topics to alert on in remote speech", "통화 상대가 언급하면 알림을 받을 이름이나 주제를 쉼표로 구분해 입력합니다"),
     ("Alex, Phoenix", "민수, Phoenix"),

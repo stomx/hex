@@ -71,7 +71,7 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Unified capture", "통합 캡처"),
-    ("One capture bar for screenshots and recordings, a finer crosshair, Shift to annotate, and a Trash target for cards", "스크린샷과 녹화를 위한 통합 캡처 막대, 더 정밀한 십자선, Shift로 주석 달기, 카드를 끌어다 놓을 휴지통 영역을 제공합니다"),
+    ("One capture bar for screenshots and recordings, a finer crosshair, Shift to annotate, and a Trash target for cards", "스크린샷·녹화 통합 캡처 막대와 정밀 십자선, Shift 주석, 휴지통을 제공합니다"),
     ("Hold Shift to annotate", "Shift를 길게 눌러 주석 달기"),
     ("Capture bar", "캡처 막대"),
 ];

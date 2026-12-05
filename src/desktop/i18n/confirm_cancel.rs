@@ -87,6 +87,6 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Confirm long cancels", "긴 받아쓰기 취소 확인"),
-    ("After 10 seconds, cancelling a dictation takes two presses, so one slip keeps your words", "10초가 지나면 받아쓰기를 취소하는 데 두 번 눌러야 하므로, 실수로 한 번 눌러도 내용이 유지됩니다"),
+    ("After 10 seconds, cancelling a dictation takes two presses, so one slip keeps your words", "10초 후에는 두 번 눌러야 취소되어 실수로 내용을 잃지 않습니다"),
     ("Press again to discard this dictation", "다시 눌러 이 받아쓰기 삭제"),
 ];

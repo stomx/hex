@@ -47,5 +47,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Voice isolation", "음성 분리"),
-    ("Record dictation through Apple's voice processing so Mic Mode can turn on Voice Isolation and cut background noise.", "Apple 음성 처리로 받아쓰기를 녹음해, 마이크 모드에서 음성 분리를 켜 배경 소음을 줄일 수 있습니다."),
+    ("Record dictation through Apple's voice processing so Mic Mode can turn on Voice Isolation and cut background noise.", "Apple 음성 처리로 녹음해 마이크 모드의 음성 분리로 배경 소음을 줄일 수 있습니다"),
 ];
