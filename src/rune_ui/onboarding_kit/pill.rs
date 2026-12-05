@@ -97,7 +97,7 @@ fn other_label() -> String {
 
 pub(crate) fn language_label(language: Language) -> String {
     match language {
-        Language::English => "English".into(),
+        Language::English => crate::desktop::i18n::language_label("en").into(),
         Language::Other => {
             let label = other_label();
             if label.is_empty() {
