@@ -119,6 +119,12 @@ fn current() -> u8 {
     CURRENT.get()
 }
 
+/// Whether the interface is in Korean. Text that ships whole in Korean
+/// (the onboarding scenes) follows this rather than a row in every table.
+pub(crate) fn is_korean() -> bool {
+    current() == KOREAN_COLUMN
+}
+
 #[cfg(not(test))]
 fn set_current(code: u8) {
     CURRENT.store(code, Ordering::Relaxed);

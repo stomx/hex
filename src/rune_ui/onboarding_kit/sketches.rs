@@ -19,12 +19,13 @@ use super::cards::CHAT_W;
 use super::fixture::Download;
 use super::live;
 use super::pill::{CAPSULE, FLY, after_flight};
+use super::scene_language;
 use super::scene_script::{Script, parse_sketch};
 use super::stories::{Onboard, Step};
 use super::typing::{Scene, Timing};
 use super::versus;
 
-const SKETCHES: [(&str, &str); 3] = [
+pub(super) const SKETCHES: [(&str, &str); 3] = [
     (
         "sketch-first-date.scene",
         include_str!("scenes/sketch-first-date.scene"),
@@ -73,12 +74,14 @@ struct Playing {
     from: f64,
 }
 
+/// `SKETCHES[index]` in the interface language, parsed once for each.
 fn script(index: usize) -> &'static Script<'static> {
-    static PARSED: [OnceLock<Script<'static>>; SKETCHES.len()] =
-        [const { OnceLock::new() }; SKETCHES.len()];
-    PARSED[index].get_or_init(|| {
+    static PARSED: [[OnceLock<Script<'static>>; scene_language::LANGUAGES]; SKETCHES.len()] =
+        [const { [const { OnceLock::new() }; scene_language::LANGUAGES] }; SKETCHES.len()];
+    PARSED[index][scene_language::language()].get_or_init(|| {
         let (name, src) = SKETCHES[index];
-        parse_sketch(src).unwrap_or_else(|errors| panic!("{name}:\n{errors}"))
+        parse_sketch(scene_language::source(name, src))
+            .unwrap_or_else(|errors| panic!("{name}:\n{errors}"))
     })
 }
 
@@ -309,21 +312,24 @@ mod tests {
 
     #[test]
     fn every_sketch_is_short_and_stops_between_replies() {
-        for (i, (name, _)) in SKETCHES.iter().enumerate() {
-            let scene = Scene::play(&Timing::default(), script(i));
-            let secs = scene.duration();
-            assert!(
-                (15.0..=18.5).contains(&secs),
-                "{name} runs {secs:.1} s; keep it within 15–18 s"
-            );
-            let stops = scene.stops();
-            assert!(stops.len() >= 3, "{name} stops only at {stops:?}");
-            assert!(stops.windows(2).all(|w| w[0] < w[1]), "{name}: {stops:?}");
-            for &stop in &stops[..stops.len() - 1] {
+        for language in ["en", "ko"] {
+            crate::desktop::i18n::apply(Some(language));
+            for (i, (name, _)) in SKETCHES.iter().enumerate() {
+                let scene = Scene::play(&Timing::default(), script(i));
+                let secs = scene.duration();
                 assert!(
-                    scene.draft(stop).0.is_empty(),
-                    "{name} stops at {stop:.2} s with a draft in the field"
+                    (15.0..=18.5).contains(&secs),
+                    "{name} ({language}) runs {secs:.1} s; keep it within 15–18 s"
                 );
+                let stops = scene.stops();
+                assert!(stops.len() >= 3, "{name} stops only at {stops:?}");
+                assert!(stops.windows(2).all(|w| w[0] < w[1]), "{name}: {stops:?}");
+                for &stop in &stops[..stops.len() - 1] {
+                    assert!(
+                        scene.draft(stop).0.is_empty(),
+                        "{name} ({language}) stops at {stop:.2} s with a draft in the field"
+                    );
+                }
             }
         }
     }

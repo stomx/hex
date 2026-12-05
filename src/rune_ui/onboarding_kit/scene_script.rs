@@ -14,6 +14,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use super::fixture::{ANSWER_JAY, Take};
 use super::hangul_typing;
+use super::scene_language::{self, fill as filled, words};
 use super::typing::Glyph;
 
 /// Every bundled scene, by file name. A and B swear, so only test and
@@ -103,22 +104,26 @@ impl Ending {
 
     /// The system line, unless the scene words it.
     pub(crate) fn line(self, boss: &str, title: &str) -> String {
-        match self {
-            Ending::Removed => format!("{boss} removed you from \u{201c}{title}\u{201d}"),
-            Ending::Left => format!("{boss} left the conversation"),
-            Ending::Blocked => format!("{boss} blocked you"),
-            Ending::Undelivered => "Message not delivered".to_string(),
-        }
+        let words = words();
+        let template = match self {
+            Ending::Removed => words.removed,
+            Ending::Left => words.left,
+            Ending::Blocked => words.blocked,
+            Ending::Undelivered => words.undelivered,
+        };
+        filled(template, &[("boss", boss), ("title", title)])
     }
 
     /// Why the field is gone.
     pub(crate) fn locked(self, boss: &str) -> String {
-        match self {
-            Ending::Removed => "You are no longer in this conversation.".to_string(),
-            Ending::Left => "There's no one left to read this.".to_string(),
-            Ending::Blocked => format!("You can't message {boss}."),
-            Ending::Undelivered => "Your messages aren't getting through.".to_string(),
-        }
+        let words = words();
+        let template = match self {
+            Ending::Removed => words.removed_field,
+            Ending::Left => words.left_field,
+            Ending::Blocked => words.blocked_field,
+            Ending::Undelivered => words.undelivered_field,
+        };
+        filled(template, &[("boss", boss)])
     }
 }
 
@@ -280,27 +285,33 @@ impl fmt::Debug for ParseErrors {
 
 impl Script<'static> {
     /// The scene this run plays: the replay strip's pick, else a render's
-    /// choice, else `default.scene`. The render's choice is read once.
+    /// choice, else `default.scene`, in the interface language when it has
+    /// a file of its own. The render's choice is read once.
     pub(crate) fn chosen() -> &'static Script<'static> {
-        static PARSED: [OnceLock<Script<'static>>; SCENES.len()] =
-            [const { OnceLock::new() }; SCENES.len()];
         let picked = PICKED.load(Ordering::Relaxed);
-        if let Some(cell) = PARSED.get(picked) {
-            return cell.get_or_init(|| bundled(SCENES[picked].0));
+        if picked < SCENES.len() {
+            return parsed(picked);
         }
-        static CHOSEN: OnceLock<Script<'static>> = OnceLock::new();
-        CHOSEN.get_or_init(|| {
-            if let Ok(path) = std::env::var("HEX_ONBOARDING_SCENE")
-                && !path.is_empty()
-            {
-                match std::fs::read_to_string(&path) {
-                    Ok(src) => match parse(Box::leak(src.into_boxed_str())) {
-                        Ok(script) => return script,
-                        Err(errors) => tracing::warn!(path, %errors, "onboarding scene"),
-                    },
-                    Err(error) => tracing::warn!(path, %error, "onboarding scene"),
-                }
+        static CUSTOM: OnceLock<Option<Script<'static>>> = OnceLock::new();
+        let custom = CUSTOM.get_or_init(|| {
+            let path = std::env::var("HEX_ONBOARDING_SCENE").ok()?;
+            if path.is_empty() {
+                return None;
             }
+            match std::fs::read_to_string(&path) {
+                Ok(src) => match parse(Box::leak(src.into_boxed_str())) {
+                    Ok(script) => return Some(script),
+                    Err(errors) => tracing::warn!(path, %errors, "onboarding scene"),
+                },
+                Err(error) => tracing::warn!(path, %error, "onboarding scene"),
+            }
+            None
+        });
+        if let Some(script) = custom {
+            return script;
+        }
+        static LAUNCH: OnceLock<usize> = OnceLock::new();
+        let index = *LAUNCH.get_or_init(|| {
             let name = match std::env::var("HEX_ONBOARDING_VARIANT").as_deref() {
                 Ok("A" | "a" | "incontinence") => "A-incontinence.scene",
                 Ok("B" | "b" | "dirty") => "B-dirty.scene",
@@ -310,8 +321,9 @@ impl Script<'static> {
             };
             let index = SCENES.iter().position(|(n, _)| *n == name).unwrap_or(0);
             LAUNCHED.store(index, Ordering::Relaxed);
-            bundled(SCENES[index].0)
-        })
+            index
+        });
+        parsed(index)
     }
 
     /// Plays the next bundled scene from now on, and names it.
@@ -343,13 +355,21 @@ impl Script<'static> {
     }
 }
 
-/// A bundled scene, parsed. Every one is checked by the tests.
+/// `SCENES[index]` in the interface language, parsed once for each.
+fn parsed(index: usize) -> &'static Script<'static> {
+    static PARSED: [[OnceLock<Script<'static>>; scene_language::LANGUAGES]; SCENES.len()] =
+        [const { [const { OnceLock::new() }; scene_language::LANGUAGES] }; SCENES.len()];
+    PARSED[index][scene_language::language()].get_or_init(|| bundled(SCENES[index].0))
+}
+
+/// A bundled scene in the interface language, parsed. Every one is checked
+/// by the tests.
 pub(crate) fn bundled(name: &str) -> Script<'static> {
     let (_, src) = SCENES
         .iter()
         .find(|(n, _)| *n == name)
         .expect("a bundled scene");
-    parse(src).unwrap_or_else(|errors| panic!("{name}:\n{errors}"))
+    parse(scene_language::source(name, src)).unwrap_or_else(|errors| panic!("{name}:\n{errors}"))
 }
 
 impl Script<'_> {
@@ -392,21 +412,23 @@ pub(crate) fn typos(sent: &str, meant: &str) -> usize {
     a.iter().zip(&b).filter(|(x, y)| x != y).count() + a.len().abs_diff(b.len())
 }
 
-/// `"27 seconds"`, `"1 typo"`, `"no typos"`.
-pub(crate) fn counted(n: usize, one: &str, many: &str) -> String {
+/// `"1 typo"`, `"no typos"`, `"5 typos"`, in the interface language.
+pub(crate) fn counted(n: usize) -> String {
+    let words = words();
     match n {
-        0 => format!("no {many}"),
-        1 => format!("1 {one}"),
-        n => format!("{n} {many}"),
+        0 => words.no_typos.to_string(),
+        1 => words.one_typo.to_string(),
+        n => filled(words.typos, &[("n", &n.to_string())]),
     }
 }
 
 /// Fills `{hex}`, `{secs}` and `{typos}` in a score line.
 pub(crate) fn fill(template: &str, hex: f64, secs: f64, typos: usize) -> String {
+    let seconds = |n: String| filled(words().seconds, &[("n", &n)]);
     template
-        .replace("{hex}", &format!("{hex:.1} seconds"))
-        .replace("{secs}", &format!("{} seconds", secs.round()))
-        .replace("{typos}", &counted(typos, "typo", "typos"))
+        .replace("{hex}", &seconds(format!("{hex:.1}")))
+        .replace("{secs}", &seconds(format!("{}", secs.round())))
+        .replace("{typos}", &counted(typos))
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -1164,7 +1186,7 @@ impl<'a> Parser<'a> {
             group: self.group,
             people,
             pill: self.pill,
-            lead: self.lead.unwrap_or("One quick reply by hand."),
+            lead: self.lead.unwrap_or(words().lead),
             ops: self.ops,
             with: Triumph {
                 hex: self.hex.unwrap_or_default(),

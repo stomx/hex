@@ -1,0 +1,40 @@
+# 스케치: 모델을 내려받는 동안 재생되는 "Hex 없이" 장면 하나(`with` 없음).
+
+title   우리 가족
+group   엄마, 아빠, 할머니, 나
+boss    엄마 coral
+side    아빠 blue
+side    할머니 lilac
+lead    가족이 답을 기다리고 있습니다. 직접 빠르게 한 번 답해 보세요.
+
+엄마: 일요일에 누가 뭐 가져오기로 했지?
+
+start
+엄마: 너 파이는 그대로 만들 거지? [0.35]
+type    네!! 피칸으로요 [panic 0.25-0.4]
+send
+tap     ❤ 0.4
+wait    0.3
+
+아빠: 그럼 접이식 의자는? [0.35]
+# 팔꿈치가 한/영 키를 쳐서 한글 대신 영문이 찍힙니다("제가 다 챙겨 갈게요").
+elbow
+type    wprk ek codru rkfrpdy [panic 0.55-0.7]
+send    meant 제가 다 챙겨 갈게요
+wait    0.2
+
+할머니: 얘야, 이게 무슨 소리냐? [0.3]
+아빠: 어머니, 한영키를 잘못 눌렀나 봐요 [0.3]
+엄마: 얘, 한영키! [0.4]
+type    dhody [panic 0.8]
+send    meant 왜요
+wait    0.3
+
+할머니: 어른한테 어디서 버릇없이 [0.4]
+type    whlthdgody gkfajsl [panic 0.9]
+send    meant 죄송해요 할머니
+tap     ‼ 0.3
+wait    0.6
+
+할머니: 됐다, 그만! [0.8]
+end     removed: 할머니가 “우리 가족” 대화에서 나를 내보냈습니다
