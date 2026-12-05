@@ -18,6 +18,7 @@ use rune::{
 use rune_kit::{Button, ButtonVariant, glyphs};
 
 use super::super::controls::{Paint, PushSize};
+use super::super::hangul;
 use super::super::paste_access::PasteAccess;
 use super::flows::continue_button;
 use super::hex_meter::hex_meter;
@@ -662,6 +663,7 @@ fn perm_row(
                 )
                 .child(
                     text(desc)
+                        .no_wrap_ranges(hangul::words(desc))
                         .key("desc")
                         .font(k.ty.small)
                         .color(p.muted())

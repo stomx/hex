@@ -8,12 +8,12 @@
 use rune::{El, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Switch, TextInput};
 
-use super::super::Ui;
 use super::super::controls::{
     DESCRIPTION, METRICS, Paint, PushSize, segment_label_width, segmented_reserved_tx,
 };
 use super::super::list_detail::{FOLDED, UNFOLDED};
 use super::super::lists::{Tone, tone_tag};
+use super::super::{Ui, hangul};
 use super::{Row, Tab, extras, flip, group, row_key, shown};
 use crate::desktop::i18n::{tr, tr_fill};
 use crate::labs::Group;
@@ -452,6 +452,7 @@ fn card(ui: &Ui, p: Paint, entry: &Row, new: bool, featured: bool, layer: &mut V
         .child(title)
         .child(
             text(entry.about.clone())
+                .no_wrap_ranges(hangul::words(&entry.about))
                 .key("description")
                 .font(DESCRIPTION)
                 .color(p.muted())
@@ -460,6 +461,7 @@ fn card(ui: &Ui, p: Paint, entry: &Row, new: bool, featured: bool, layer: &mut V
     if let Some(note) = &entry.note {
         copy = copy.child(
             text(note.clone())
+                .no_wrap_ranges(hangul::words(note))
                 .key("note")
                 .font(DESCRIPTION)
                 .color(p.muted())
