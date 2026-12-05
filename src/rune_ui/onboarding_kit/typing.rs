@@ -12,6 +12,7 @@
 //! tapbacks, read receipts, typing dots, slow motion, the autocorrect hit,
 //! the heartbeat, and one focus at each moment.
 
+use super::hangul_typing;
 use super::scene_script::{self, Ending, Op, Script, Speaker, Wait};
 
 /// Every pause and pace in the scene, in seconds.
@@ -257,7 +258,22 @@ fn first_wrong(strokes: &[Stroke], sent: &str, meant: &str) -> Option<f64> {
     strokes.get(typed).map(|s| s.at)
 }
 
+/// One key goes down on the draft at the caret, which is always its end.
+fn enter(text: &mut String, caret: &mut usize, c: char) {
+    if hangul_typing::is_jamo(c) {
+        hangul_typing::press(text, c);
+        *caret = text.len();
+    } else {
+        text.insert(*caret, c);
+        *caret += c.len_utf8();
+    }
+}
+
 fn key_for(c: char, caps: bool) -> (&'static str, bool) {
+    // A jamo is typed on the key it sits on.
+    if let Some((letter, shift)) = hangul_typing::key_of(c) {
+        return (super::keyboard::letter(letter).unwrap_or("space"), shift);
+    }
     let shifted = (c.is_ascii_uppercase() && !caps) || matches!(c, '?' | '*' | '!');
     let key = match c.to_ascii_lowercase() {
         ' ' => "space",
@@ -284,6 +300,7 @@ fn wobble(n: usize) -> f64 {
 
 /// Letters a shaking hand has to look for.
 fn hard_letter(c: char) -> bool {
+    let c = hangul_typing::key_of(c).map_or(c, |(letter, _)| letter);
     matches!(
         c.to_ascii_lowercase(),
         'q' | 'z' | 'x' | 'j' | 'k' | 'y' | 'p' | '\'' | ',' | '*'
@@ -462,14 +479,15 @@ impl Scene {
                     // A beat to find the keys before the first one lands,
                     // shorter in a panic.
                     at += 0.3 - 0.18 * from;
-                    let count = chars.chars().count().max(2) - 1;
-                    for (i, c) in chars.chars().enumerate() {
+                    // Each syllable of Korean is the keys that type it.
+                    let keys = hangul_typing::expand(chars);
+                    let count = keys.len().max(2) - 1;
+                    for (i, c) in keys.into_iter().enumerate() {
                         n += 1;
                         panic = from + (to - from) * i as f64 / count as f64;
                         let calm = 1.0 - panic;
                         let (key, shift) = key_for(c, caps);
-                        text.insert(caret, c);
-                        caret += c.len_utf8();
+                        enter(&mut text, &mut caret, c);
                         let pace = t.pace + (t.panic_pace - t.pace) * panic;
                         // Uneven: a run of two or three comes fast, then the
                         // hand stalls, and it hunts for the hard letters.
@@ -512,11 +530,10 @@ impl Scene {
                     s.focus.push((at, Focus::Field));
                     // A breath first.
                     at += 0.45;
-                    for (i, c) in chars.chars().enumerate() {
+                    for (i, c) in hangul_typing::expand(chars).into_iter().enumerate() {
                         n += 1;
                         let (key, shift) = key_for(c, caps);
-                        text.insert(caret, c);
-                        caret += c.len_utf8();
+                        enter(&mut text, &mut caret, c);
                         let step = if i == 0 {
                             0.0
                         } else {
@@ -540,8 +557,8 @@ impl Scene {
                 Op::Delete(count) => {
                     for _ in 0..count {
                         n += 1;
-                        caret -= text[..caret].chars().last().map_or(1, char::len_utf8);
-                        text.remove(caret);
+                        hangul_typing::backspace(&mut text);
+                        caret = text.len();
                         // Calm deletes are careful; panicked ones hammer.
                         let gap = (0.12 + (0.055 - 0.12) * panic) * wobble(n);
                         at += gap;
@@ -1188,6 +1205,35 @@ mod tests {
         let mine = scene.lines().iter().position(|l| l.text == "ok").unwrap();
         assert_eq!(scene.all_taps().len(), 2);
         assert!(scene.all_taps().iter().all(|tap| tap.line == mine));
+    }
+
+    #[test]
+    fn korean_is_typed_key_by_key_and_taken_back_a_jamo_at_a_time() {
+        let src = "title Room\nboss Jay coral\nJay: 다 됐죠?\nstart\ntype ㅔㄴ, 망쳤습니당 [panic 0.5]\ndelete 1\nsend slip meant 네, 마쳤습니다\nend removed\nwith\nhex 네, 마쳤습니다.\nscore {hex}\ntyped {secs}\n";
+        let script: &'static Script = Box::leak(Box::new(scene_script::parse(src).unwrap()));
+        let scene = Scene::play(&Timing::default(), script);
+        let drafts: Vec<&str> = scene.strokes().iter().map(|s| s.text.as_str()).collect();
+        // `ㅔ` and `ㄴ` are two keys that stay apart; `망` takes three.
+        assert_eq!(&drafts[..4], ["ㅔ", "ㅔㄴ", "ㅔㄴ,", "ㅔㄴ, "]);
+        assert_eq!(&drafts[4..7], ["ㅔㄴ, ㅁ", "ㅔㄴ, 마", "ㅔㄴ, 망"]);
+        // The last key of `당` comes off, and Return sends what is left.
+        assert_eq!(drafts[drafts.len() - 3], "ㅔㄴ, 망쳤습니당");
+        assert_eq!(drafts[drafts.len() - 2], "ㅔㄴ, 망쳤습니다");
+        assert_eq!(sent(&scene), ["ㅔㄴ, 망쳤습니다"]);
+        assert_eq!(scene.typos(), 2);
+        // Each key lights the one it is on: `ㅔ` is `p`, and `ㅆ` is Shift+`t`.
+        let keys: Vec<(&str, Option<&str>)> = scene
+            .strokes()
+            .iter()
+            .map(|s| (s.key, s.modifier))
+            .collect();
+        assert_eq!(&keys[..2], [("P", None), ("S", None)]);
+        let double = scene
+            .strokes()
+            .iter()
+            .position(|s| s.text == "ㅔㄴ, 망쳤")
+            .unwrap();
+        assert_eq!(keys[double], ("T", Some("shift")));
     }
 
     #[test]
