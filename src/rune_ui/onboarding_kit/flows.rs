@@ -83,13 +83,14 @@ pub(super) fn continue_button(p: Paint, s: &Onboard) -> El {
 /// `Skip →`: a quiet way out once the comedy plays.
 pub(super) fn skip_button(p: Paint, s: &Onboard) -> El {
     let font = p.k.ty.small;
-    let button = Button::new("Skip")
+    let label = tr("Skip");
+    let button = Button::new(label)
         .variant(ButtonVariant::GhostFaint)
         .label_with(move |_, ink| {
             row()
                 .gap(4.0)
                 .center_y()
-                .child(text("Skip").key("label").font(font).color(ink))
+                .child(text(label).key("label").font(font).color(ink))
                 .child(icon(&glyphs::ARROW_RIGHT, 12.0).key("arrow").color(ink))
         });
     let button = if s.live.is_some() {
