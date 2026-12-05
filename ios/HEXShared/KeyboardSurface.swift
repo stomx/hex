@@ -1030,7 +1030,7 @@ struct KeyboardSurfaceView: View {
             },
             including: id == nil ? .subviews : .all
         )
-        .accessibilityLabel(id == nil ? "Automatic language" : label)
+        .accessibilityLabel(id == nil ? String(localized: "Automatic language") : label)
         .accessibilityActions {
             if let id {
                 Button("Remove") { model.onLanguageRemoved?(id) }

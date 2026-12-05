@@ -48,7 +48,7 @@ final class HexKeyControl: UIControl {
         accessibilityTraits = .button
         updateAccessibility()
         accessibilityCustomActions = [
-            UIAccessibilityCustomAction(name: "Dictation styles") { [weak self] _ in
+            UIAccessibilityCustomAction(name: String(localized: "Dictation styles")) { [weak self] _ in
                 guard let self else { return false }
                 self.onMenuOpen?(CGPoint(x: self.bounds.midX, y: self.bounds.midY))
                 return true
@@ -64,9 +64,9 @@ final class HexKeyControl: UIControl {
     }
 
     private func updateAccessibility() {
-        let label = opensHexToDictate ? "Open Hex to dictate" : "Dictate with Hex"
+        let label = opensHexToDictate ? String(localized: "Open Hex to dictate") : String(localized: "Dictate with Hex")
         accessibilityLabel = translatingTo.map { "\(label), \(TranslationPasteChoice.translatingLabel(target: $0))" } ?? label
-        accessibilityHint = "Tap to dictate, hold to talk, slide for styles"
+        accessibilityHint = String(localized: "Tap to dictate, hold to talk, slide for styles")
     }
 
     override func accessibilityActivate() -> Bool {
@@ -298,11 +298,11 @@ final class HexKeyRecordingPanel: UIView {
         well.addSubview(scope)
 
         cancelButton.symbol = "xmark"
-        cancelButton.accessibilityLabel = "Cancel dictation"
+        cancelButton.accessibilityLabel = String(localized: "Cancel dictation")
         cancelButton.addTarget(self, action: #selector(cancel), for: .touchUpInside)
         doneButton.symbol = "checkmark"
         doneButton.isPrimary = true
-        doneButton.accessibilityLabel = "Done"
+        doneButton.accessibilityLabel = String(localized: "Done")
         doneButton.addTarget(self, action: #selector(done), for: .touchUpInside)
 
         doneSpinner.hidesWhenStopped = true
