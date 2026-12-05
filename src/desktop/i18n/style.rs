@@ -126,7 +126,7 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Dictation style", "받아쓰기 스타일"),
-    ("Format every dictation as Polished, Casual, Notes, or Verbatim, like the iPhone app, without an AI model", "iPhone 앱처럼 AI 모델 없이 모든 받아쓰기를 “다듬은 글”, “캐주얼”, “메모”, “그대로” 중 하나의 형식으로 정리합니다"),
+    ("Format every dictation as Polished, Casual, Notes, or Verbatim, like the iPhone app, without an AI model", "iPhone 앱처럼 AI 모델 없이 받아쓰기를 “다듬은 글”, “캐주얼”, “메모”, “그대로” 중 한 형식으로 정리합니다"),
     ("Polished", "다듬은 글"),
     ("Casual", "캐주얼"),
     ("Notes", "메모"),
