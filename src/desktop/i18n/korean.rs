@@ -990,6 +990,7 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Restart Hex", "Hex 다시 시작"),
     ("Turns on when Hex restarts", "Hex가 다시 시작되면 켜집니다"),
     ("Skip", "건너뛰기"),
+    ("Watch another one", "하나 더 보기"),
     ("Hex can't dictate until a speech model is installed", "음성 인식 모델을 설치하기 전에는 Hex가 받아쓰기할 수 없습니다"),
     ("Continue without a model", "모델 없이 계속"),
     ("Dictation won't work until you add a model with Add model file… in Settings.", "설정에서 “모델 파일 추가…”로 모델을 추가하기 전에는 받아쓰기가 작동하지 않습니다."),

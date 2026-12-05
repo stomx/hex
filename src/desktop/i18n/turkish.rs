@@ -986,6 +986,7 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Restart Hex", "Hex'i yeniden başlat"),
     ("Turns on when Hex restarts", "Hex yeniden başladığında açılır"),
     ("Skip", "Atla"),
+    ("Watch another one", "Watch another one"),
     ("Hex can't dictate until a speech model is installed", "Bir konuşma modeli yüklenene kadar Hex dikte edemez"),
     ("Continue without a model", "Model olmadan devam et"),
     ("Dictation won't work until you add a model with Add model file… in Settings.", "Ayarlar'da Model dosyası ekle… ile bir model ekleyene kadar dikte çalışmaz."),

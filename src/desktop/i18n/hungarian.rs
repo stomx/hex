@@ -986,6 +986,7 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Restart Hex", "A Hex újraindítása"),
     ("Turns on when Hex restarts", "A Hex újraindításakor kapcsol be"),
     ("Skip", "Kihagyás"),
+    ("Watch another one", "Watch another one"),
     ("Hex can't dictate until a speech model is installed", "A Hex nem tud diktálni, amíg nincs telepítve beszédmodell"),
     ("Continue without a model", "Folytatás modell nélkül"),
     ("Dictation won't work until you add a model with Add model file… in Settings.", "A diktálás nem működik, amíg nem ad hozzá modellt a Beállítások „Modellfájl hozzáadása…” elemével."),
