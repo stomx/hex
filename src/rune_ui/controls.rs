@@ -15,7 +15,7 @@ use rune_kit::{
     SelectAppearance, Switch,
 };
 
-use super::Ui;
+use super::{Ui, hangul};
 
 /// Row descriptions and secondary copy.
 pub(super) const DESCRIPTION: TextStyle = TextStyle::new(12.0, 440.0).lh(16.0);
@@ -541,7 +541,10 @@ pub(super) fn step_row(
 /// its description ([`described`]), so the line itself stays out of the
 /// tree.
 fn described_copy(copy: impl Into<String>, color: Color) -> El {
-    text(copy.into())
+    let copy = copy.into();
+    let words = hangul::words(&copy);
+    text(copy)
+        .no_wrap_ranges(words)
         .key("description")
         .font(DESCRIPTION)
         .color(color)

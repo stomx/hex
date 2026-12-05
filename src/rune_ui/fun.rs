@@ -11,13 +11,13 @@
 
 use rune::{El, LineCap, Shape, canvas, col, row, text};
 
-use super::Ui;
 use super::controls::{
     ButtonKind, DESCRIPTION, METRICS, Paint, button, card, page, pulsing_dot, segmented,
     setting_row, toggle_row,
 };
 use super::lists::{Tone, slider, small_button, tone_tag};
 use super::platform::{DemoRequest, PlatformRequest};
+use super::{Ui, hangul};
 use crate::audio::hex_microphone::{
     DemoPlaybackTrack, DemoSnapshot, DemoSourceKind, DriverActionState, HexMicrophoneStatus,
     TunedFilterConfig,
@@ -366,8 +366,23 @@ fn effect_grid(ui: &Ui, p: Paint) -> El {
         }
         grid = grid.child(tile);
     }
-    col().key("effects").px(METRICS.row_px).py(12.0).gap(12.0)
-        .child(text(tr("Select an effect for dictation. Play previews it without changing your call. Your voice sounds normal between dictations.")).key("description").font(DESCRIPTION).color(p.muted()).wrap()).child(grid)
+    let intro = tr(
+        "Select an effect for dictation. Play previews it without changing your call. Your voice sounds normal between dictations.",
+    );
+    col()
+        .key("effects")
+        .px(METRICS.row_px)
+        .py(12.0)
+        .gap(12.0)
+        .child(
+            text(intro)
+                .no_wrap_ranges(hangul::words(intro))
+                .key("description")
+                .font(DESCRIPTION)
+                .color(p.muted())
+                .wrap(),
+        )
+        .child(grid)
 }
 
 fn tuning_card(ui: &Ui, p: Paint) -> El {
