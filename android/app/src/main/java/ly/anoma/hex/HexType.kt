@@ -3,6 +3,8 @@ package ly.anoma.hex
 import android.graphics.Typeface
 import android.graphics.fonts.FontFamily as NativeFontFamily
 import android.graphics.fonts.Font as NativeFont
+import android.graphics.text.LineBreakConfig
+import android.os.Build
 import android.widget.TextView
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
@@ -55,4 +57,6 @@ internal fun TextView.useInter(weight: Int) {
         Typeface.CustomFallbackBuilder(NativeFontFamily.Builder(font).build()).setSystemFallback("sans-serif").build()
     }
     fontFeatureSettings = "tnum"
+    // As hexTypography does for Compose text: a spaced script (Korean) wraps at its spaces, and Latin text wraps as before.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) lineBreakWordStyle = LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE
 }
