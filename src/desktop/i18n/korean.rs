@@ -1279,7 +1279,7 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Already sent to {}", "{}에 이미 전송됨"),
     ("OpenCode didn't answer", "OpenCode가 응답하지 않았습니다"),
     ("Screenshots", "스크린샷"),
-    ("Press ⌘⇧4 to capture an area, or press Space for a window. The shot goes on the clipboard and into a folder", "⌘⇧4를 눌러 영역을 캡처하거나, Space를 눌러 창을 캡처하세요. 캡처한 이미지는 클립보드와 폴더에 저장됩니다"),
+    ("Press ⌘⇧4 to capture an area, or press Space for a window. The shot goes on the clipboard and into a folder", "⌘⇧4를 눌러 영역을, Space를 눌러 창을 캡처하세요. 캡처한 이미지는 클립보드와 폴더에 저장됩니다"),
     ("Saves to", "저장 위치"),
     ("macOS takes this shortcut first. Turn off its screenshot shortcuts in Keyboard Shortcuts › Screenshots, or choose another", "macOS가 이 단축키를 먼저 사용합니다. 키보드 단축키 › 스크린샷에서 macOS의 스크린샷 단축키를 끄거나 다른 단축키를 선택하세요"),
     ("Open Keyboard Settings", "키보드 설정 열기"),
