@@ -843,6 +843,7 @@ mod tests {
         include_str!("../rune_ui/onboarding_kit/game/share.rs"),
         include_str!("../rune_ui/onboarding_kit/landing.rs"),
         include_str!("../rune_ui/onboarding_kit/live.rs"),
+        include_str!("../rune_ui/onboarding_kit/mic_line.rs"),
         include_str!("../rune_ui/onboarding_kit/permissions.rs"),
         include_str!("../rune_ui/onboarding_kit/pill.rs"),
         include_str!("../rune_ui/onboarding_kit/sketches.rs"),
