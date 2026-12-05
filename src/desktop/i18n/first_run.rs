@@ -1,6 +1,6 @@
-//! The first run's remaining strings: the time left on `"Almost ready"`, and
-//! the practice's score card. Kept beside the main tables so those stay
-//! under the source cap.
+//! The first run's remaining strings: the time left on `"Almost ready"`, the
+//! practice's score card, and the button after it. Kept beside the main
+//! tables so those stay under the source cap.
 //!
 //! Only Korean is translated here. Every other language carries the English
 //! text until a speaker of that language writes and reviews theirs, as
@@ -19,6 +19,7 @@ pub(super) const TRANSLATIONS: &[(&str, [&str; 6])] = &[
     ("words said", ["words said"; 6]),
     ("keys typed", ["keys typed"; 6]),
     ("start to finish", ["start to finish"; 6]),
+    ("Try dictating again", ["Try dictating again"; 6]),
 ];
 
 #[rustfmt::skip]
@@ -32,6 +33,7 @@ pub(super) const FRENCH: &[(&str, &str)] = &[
     ("words said", "words said"),
     ("keys typed", "keys typed"),
     ("start to finish", "start to finish"),
+    ("Try dictating again", "Try dictating again"),
 ];
 
 #[rustfmt::skip]
@@ -45,6 +47,7 @@ pub(super) const PORTUGUESE: &[(&str, &str)] = &[
     ("words said", "words said"),
     ("keys typed", "keys typed"),
     ("start to finish", "start to finish"),
+    ("Try dictating again", "Try dictating again"),
 ];
 
 #[rustfmt::skip]
@@ -58,6 +61,7 @@ pub(super) const RUSSIAN: &[(&str, &str)] = &[
     ("words said", "words said"),
     ("keys typed", "keys typed"),
     ("start to finish", "start to finish"),
+    ("Try dictating again", "Try dictating again"),
 ];
 
 #[rustfmt::skip]
@@ -71,6 +75,7 @@ pub(super) const HUNGARIAN: &[(&str, &str)] = &[
     ("words said", "words said"),
     ("keys typed", "keys typed"),
     ("start to finish", "start to finish"),
+    ("Try dictating again", "Try dictating again"),
 ];
 
 #[rustfmt::skip]
@@ -84,6 +89,7 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("words said", "words said"),
     ("keys typed", "keys typed"),
     ("start to finish", "start to finish"),
+    ("Try dictating again", "Try dictating again"),
 ];
 
 #[rustfmt::skip]
@@ -97,4 +103,5 @@ pub(super) const KOREAN: &[(&str, &str)] = &[
     ("words said", "말한 단어"),
     ("keys typed", "누른 키"),
     ("start to finish", "처음부터 끝까지"),
+    ("Try dictating again", "받아쓰기 다시 해 보기"),
 ];
