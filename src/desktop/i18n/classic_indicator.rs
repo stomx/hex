@@ -48,3 +48,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Nokta göstergesi yerine Hex'in klasik ince kırmızı kayıt çubuğunu gösterin",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Classic indicator", "클래식 표시기"),
+    ("Show Hex's classic slim red recording bar instead of the dot indicator", "점 표시기 대신 Hex의 클래식한 얇은 빨간색 녹음 막대를 표시합니다"),
+];

@@ -140,3 +140,19 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Unmute", "Sesi aç"),
     ("Dismiss", "Kapat"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Meeting radar", "회의 레이더"),
+    ("Mute call audio to your ears while Hex keeps transcribing, and tap your shoulder when someone mentions your watched names or topics", "통화 소리는 내 쪽에서만 음소거한 채 Hex가 계속 텍스트로 변환하고, 지켜보는 이름이나 주제가 언급되면 알려 줍니다"),
+    ("Watch terms", "지켜볼 용어"),
+    ("Comma-separated names or topics to alert on in remote speech", "원격 음성에서 알림을 받을 이름이나 주제를 쉼표로 구분해 입력합니다"),
+    ("Alex, Phoenix", "민수, Phoenix"),
+    ("Mute call audio", "통화 오디오 음소거"),
+    ("Unmute call audio", "통화 오디오 음소거 해제"),
+    ("Call audio muted", "통화 오디오 음소거됨"),
+    ("{speaker} mentioned \"{term}\"", "{speaker}님이 “{term}”라고 언급했습니다"),
+    ("Someone mentioned \"{}\"", "누군가 “{}”라고 언급했습니다"),
+    ("Unmute", "음소거 해제"),
+    ("Dismiss", "닫기"),
+];

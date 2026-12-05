@@ -84,3 +84,12 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Unmute microphone", "Mikrofonun sesini aç"),
     ("Microphone muted", "Mikrofon sessizde"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Mute the microphone while recording", "녹음 중 마이크 음소거"),
+    ("Adds a mute button to meeting recordings. Hex keeps recording the call's audio but leaves out your microphone until you unmute.", "회의 녹음에 음소거 버튼을 추가합니다. Hex는 통화 오디오를 계속 녹음하지만, 음소거를 해제할 때까지 사용자의 마이크는 녹음하지 않습니다."),
+    ("Mute microphone", "마이크 음소거"),
+    ("Unmute microphone", "마이크 음소거 해제"),
+    ("Microphone muted", "마이크 음소거됨"),
+];

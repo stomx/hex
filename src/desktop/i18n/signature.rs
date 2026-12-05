@@ -84,3 +84,11 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Use one line", "Tek satır kullanın"),
     ("Use 200 characters or fewer", "En fazla 200 karakter kullanın"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Signature", "서명"),
+    ("Add a line to the end of each dictation, such as \"Sent from Hex\"", "각 받아쓰기 끝에 “Sent from Hex” 같은 한 줄을 추가합니다"),
+    ("Use one line", "한 줄로 입력하세요"),
+    ("Use 200 characters or fewer", "200자 이하로 입력하세요"),
+];

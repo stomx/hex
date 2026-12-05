@@ -129,3 +129,15 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Çince diktede basitleştirilmiş veya geleneksel karakterler",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("More accurate in Chinese and 29 more, and it reads your vocabulary", "중국어 및 29개 언어에서 더 정확하고 단어 목록을 반영합니다"),
+    ("Chinese script", "중국어 문자"),
+    ("Simplified", "간체"),
+    ("Traditional (Taiwan)", "번체(대만)"),
+    ("Traditional (Hong Kong)", "번체(홍콩)"),
+    ("Space between Chinese and English", "중국어와 영어 사이 띄어쓰기"),
+    ("Adds a space between Chinese characters and English words or numbers", "중국어 문자와 영어 단어 또는 숫자 사이에 공백을 추가합니다"),
+    ("Simplified or Traditional characters for Chinese dictation", "중국어 받아쓰기에 사용할 간체 또는 번체 문자"),
+];

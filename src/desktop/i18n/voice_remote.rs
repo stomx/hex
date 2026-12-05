@@ -103,3 +103,17 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("No previous session", "Önceki oturum yok"),
     ("Multiple matching sessions", "Birden fazla eşleşen oturum"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Voice remote", "음성 리모컨"),
+    ("Scroll windows and switch OpenCode sessions silently by voice, with a brief HUD echo and no spoken reply", "음성으로 창을 스크롤하고 OpenCode 세션을 조용히 전환합니다. HUD에 짧게 표시되며 음성 응답은 없습니다"),
+    ("↑ Scroll", "↑ 스크롤"),
+    ("↓ Scroll", "↓ 스크롤"),
+    ("⇈ Top", "⇈ 맨 위"),
+    ("⇊ Bottom", "⇊ 맨 아래"),
+    ("↳ {}", "↳ {}"),
+    ("↶ {}", "↶ {}"),
+    ("No previous session", "이전 세션 없음"),
+    ("Multiple matching sessions", "일치하는 세션이 여러 개 있음"),
+];

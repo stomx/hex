@@ -62,3 +62,11 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Start dictation", "Dikteyi başlat"),
     ("Stop dictation", "Dikteyi durdur"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Dictate from menu bar", "메뉴 막대에서 받아쓰기"),
+    ("Add Start Dictation to the menu bar, for when the shortcut doesn't reach Hex", "단축키가 Hex에 전달되지 않을 때를 위해 메뉴 막대에 받아쓰기 시작을 추가합니다"),
+    ("Start dictation", "받아쓰기 시작"),
+    ("Stop dictation", "받아쓰기 중지"),
+];

@@ -76,3 +76,11 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Yükselen bir başlangıç ve daha pes, alçalan bir bitiş",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Rise and fall sounds", "상승·하강 사운드"),
+    ("Add Rise and fall to Sounds: a rising start and a lower, falling stop", "사운드에 “상승과 하강”을 추가합니다. 올라가는 시작음과 더 낮고 내려가는 중지음입니다"),
+    ("Rise and fall", "상승과 하강"),
+    ("A rising start and a lower, falling stop", "올라가는 시작음과 더 낮고 내려가는 중지음"),
+];

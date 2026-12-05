@@ -70,3 +70,10 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Toplantı kaydını başlatır veya durdurur",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Meeting shortcut", "회의 단축키"),
+    ("Start or stop recording a meeting with a keyboard shortcut", "단축키로 회의 녹음을 시작하거나 중지합니다"),
+    ("Start or stop recording a meeting", "회의 녹음 시작 또는 중지"),
+];

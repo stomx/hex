@@ -50,3 +50,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Toplantı dökümlerinde uzaktaki konuşmacıları adlandırmak için Slack huddle'larında kimin konuştuğunu okuyun",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Speaker names", "화자 이름"),
+    ("Read who is speaking from Slack huddles to name remote speakers in meeting transcripts", "Slack 허들에서 누가 말하고 있는지 읽어 회의 전사문의 원격 화자 이름을 지정합니다"),
+];

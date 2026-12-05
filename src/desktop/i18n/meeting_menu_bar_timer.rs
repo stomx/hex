@@ -65,3 +65,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Toplantı kaydedilirken menü çubuğunda yanında geçen süre olmadan yalnızca Hex'in kayıt simgesini gösterin",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Hide meeting timer in menu bar", "메뉴 막대의 회의 타이머 숨기기"),
+    ("Show only Hex's recording icon in the menu bar while a meeting records, without the elapsed time beside it", "회의 녹음 중 메뉴 막대에 경과 시간 없이 Hex 녹음 아이콘만 표시합니다"),
+];
