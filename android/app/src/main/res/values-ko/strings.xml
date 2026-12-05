@@ -107,13 +107,13 @@
     <string name="keyboard_height_tall">높음</string>
     <string name="keyboard_height_extra_tall">매우 높음</string>
     <string name="settings_autocorrect">자동 수정</string>
-    <string name="settings_autocorrect_detail">스페이스바를 누르면 오타를 수정합니다</string>
+    <string name="settings_autocorrect_detail">스페이스바를 누르면 방금 입력한 단어의 오타를 자동으로 고칩니다</string>
     <string name="settings_spatial">위치 기반 자동 수정</string>
     <string name="settings_spatial_detail">탭한 위치를 이용해 오타를 수정합니다</string>
     <string name="settings_swipe">스와이프 입력</string>
     <string name="settings_swipe_detail">단어의 글자를 따라 밀어서 입력합니다</string>
-    <string name="settings_swear_words">욕설 추천</string>
-    <string name="settings_swear_words_detail">비하 표현은 절대 추천하지 않습니다</string>
+    <string name="settings_swear_words">추천 단어에 비속어 포함</string>
+    <string name="settings_swear_words_detail">혐오·비하 표현은 포함하지 않습니다</string>
     <string name="settings_personal_dictionary">개인 사전</string>
     <string name="settings_personal_dictionary_detail">자동 수정이 유지하고 추천하는 단어</string>
     <string name="settings_popups">키 팝업</string>
