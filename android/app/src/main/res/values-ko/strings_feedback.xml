@@ -23,11 +23,11 @@
     <string name="feedback_retrying">전송 중… 다시 시도하는 중</string>
     <string name="feedback_message_too_long">메시지가 너무 깁니다. 20,000자 미만으로 줄여 주세요.</string>
     <string name="feedback_pictures_too_large">사진의 전체 크기가 너무 큽니다. 하나를 제거하고 다시 시도하세요.</string>
-    <string name="feedback_invalid_email">이메일 주소가 올바르지 않은 것 같습니다. 수정하거나, 지우고 이메일 없이 전송하세요.</string>
+    <string name="feedback_invalid_email">이메일 주소가 올바르지 않은 것 같습니다. 수정하거나 지워서 이메일 없이 전송하세요.</string>
     <string name="feedback_offline">전송할 수 없습니다. 휴대전화가 오프라인인 것 같습니다. 메시지는 그대로 남아 있으니 연결되면 다시 시도하세요.</string>
     <string name="feedback_too_large">전송하기에는 너무 큽니다. 사진을 제거하거나 더 작은 사진을 추가한 후 다시 시도하세요.</string>
     <string name="feedback_unsupported_image">사진 중 하나를 읽을 수 없습니다. 제거한 후 다시 시도하세요.</string>
-    <string name="feedback_try_later">지금은 보고서가 너무 많습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="feedback_try_later">현재 피드백 요청이 너무 많습니다. 잠시 후 다시 시도하세요.</string>
     <string name="feedback_unavailable">이 버전의 Hex에서는 피드백을 사용할 수 없습니다.</string>
     <string name="feedback_failed">피드백을 전송할 수 없습니다. 잠시 후 다시 시도하세요.</string>
     <string name="feedback_thanks_title">피드백을 보내 주셔서 감사합니다</string>
