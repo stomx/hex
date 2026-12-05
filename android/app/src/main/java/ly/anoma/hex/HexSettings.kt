@@ -58,6 +58,7 @@ import ly.anoma.hex.words.WordReplacementsPage
 import ly.anoma.hex.words.WordsFilePage
 import ly.anoma.hex.words.WordsRows
 import ly.anoma.hex.words.WordsStore
+import kotlin.math.ceil
 
 private enum class Page(val title: Int) {
     Home(R.string.app_name), Dictation(R.string.settings_dictation), Keyboard(R.string.settings_keyboard), Privacy(R.string.settings_privacy),
@@ -864,10 +865,16 @@ private fun reflow(lines: List<String>) = buildString {
 @Composable internal fun Rule() {
     Spacer(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(colorResource(R.color.rule)))
 }
+/** A row's line limits are for the default text size: with a larger system font the same words need more lines, and
+ * a row's height isn't fixed, so the limits grow with it rather than cutting the words to "…". */
+@Composable private fun scaledLines(lines: Int): Int {
+    val scale = LocalDensity.current.fontScale
+    return if (lines == Int.MAX_VALUE || scale < 1.15f) lines else ceil(lines * scale).toInt()
+}
 @Composable private fun RowScope.RowTitle(title: String, note: String?, noteLines: Int = 2, titleLines: Int = 1) {
     Column(Modifier.weight(1f)) {
-        Label(title, weight = FontWeight.Medium, lines = titleLines)
-        if (note != null) Label(note, size = 13, muted = true, lines = noteLines)
+        Label(title, weight = FontWeight.Medium, lines = scaledLines(titleLines))
+        if (note != null) Label(note, size = 13, muted = true, lines = scaledLines(noteLines))
     }
 }
 @Composable internal fun Entry(title: String, note: String? = null, value: String = "›", action: (() -> Unit)? = null,
