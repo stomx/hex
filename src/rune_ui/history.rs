@@ -1353,16 +1353,17 @@ fn again_section(ui: &Ui, p: Paint, id: u64, layer: &mut Vec<El>) -> El {
 
 /// The chosen model's language for this run, and Transcribe.
 fn language_row(ui: &Ui, p: Paint, pending: &Pending, layer: &mut Vec<El>) -> El {
-    use crate::transcription::models::{language_name, menu_order};
+    use crate::desktop::i18n::language_label;
+    use crate::transcription::models::menu_order;
     let choices = language_choices(pending.model)
         .map(|choices| menu_order(&choices))
         .unwrap_or_default();
-    let labels: Vec<&'static str> = choices.iter().copied().map(language_name).collect();
+    let labels: Vec<&'static str> = choices.iter().copied().map(language_label).collect();
     let current = tr_named(
         "{model} · Language: {language}",
         &[
             ("model", pending.name.as_str()),
-            ("language", language_name(&pending.language)),
+            ("language", language_label(&pending.language)),
         ],
     );
     let open = ui.open == Some(Menu::HistoryAgainLanguage);
@@ -1381,7 +1382,7 @@ fn language_row(ui: &Ui, p: Paint, pending: &Pending, layer: &mut Vec<El>) -> El
                 && let Some(code) = choices
                     .iter()
                     .copied()
-                    .find(|code| language_name(code) == choice)
+                    .find(|code| language_label(code) == choice)
             {
                 pending.language = code.into();
             }
@@ -1417,7 +1418,7 @@ fn model_label(model: Option<&str>, language: Option<&str>) -> Option<String> {
     Some(match language {
         Some(language) => format!(
             "{model} · {}",
-            crate::transcription::models::language_name(language)
+            crate::desktop::i18n::language_label(language)
         ),
         None => model.to_owned(),
     })

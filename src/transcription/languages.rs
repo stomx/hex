@@ -133,7 +133,12 @@ pub fn language_name(code: &str) -> &str {
 /// detects the language, then every language by the name it shows.
 pub fn menu_order(codes: &[&'static str]) -> Vec<&'static str> {
     let mut ordered = codes.to_vec();
-    ordered.sort_by_cached_key(|code| (*code != AUTO_LANGUAGE, language_name(code).to_lowercase()));
+    ordered.sort_by_cached_key(|code| {
+        (
+            *code != AUTO_LANGUAGE,
+            crate::desktop::i18n::language_label(code).to_lowercase(),
+        )
+    });
     ordered
 }
 

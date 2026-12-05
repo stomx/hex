@@ -31,6 +31,7 @@ mod hud_height;
 mod hungarian;
 mod korean;
 mod labs;
+mod language_names;
 mod last_session;
 mod meet_app;
 mod meeting_audio_source;
@@ -389,6 +390,17 @@ pub(crate) fn menu_label(english_title: &str, translated: &str) -> String {
         Some(_) if !translated.ends_with('…') => format!("{translated}…"),
         _ => translated.into(),
     }
+}
+
+/// A language's name in the interface language, for a menu or a sentence.
+/// Korean names every language Hex lists (and Auto); every other interface
+/// language shows the English name, as it did before Korean had its own.
+pub(crate) fn language_label(code: &str) -> &str {
+    let english = crate::transcription::models::language_name(code);
+    if current() != KOREAN_COLUMN {
+        return english;
+    }
+    language_names::korean(code).unwrap_or_else(|| tr(english))
 }
 
 /// Translate a `{}` template and substitute the dynamic value, keeping
@@ -957,6 +969,25 @@ mod tests {
             }
         }
         literals
+    }
+
+    #[test]
+    fn a_language_is_named_in_the_interface_language() {
+        use crate::transcription::models::{AUTO_LANGUAGE, menu_order};
+        super::apply(Some("en"));
+        assert_eq!(super::language_label("ja"), "Japanese");
+        assert_eq!(super::language_label("he"), "Hebrew");
+        // A language with no names of its own keeps the English ones.
+        super::apply(Some("de"));
+        assert_eq!(super::language_label("he"), "Hebrew");
+        assert_eq!(super::language_label("ja"), "Japanese");
+        super::apply(Some("ko"));
+        assert_eq!(super::language_label("ja"), "일본어");
+        assert_eq!(super::language_label("nb"), "노르웨이어(보크몰)");
+        assert_eq!(super::language_label(AUTO_LANGUAGE), "자동");
+        // A menu lists them by the name it shows, Auto first.
+        let ordered = menu_order(&["ja", "ko", AUTO_LANGUAGE, "en", "de"]);
+        assert_eq!(ordered, [AUTO_LANGUAGE, "de", "en", "ja", "ko"]);
     }
 
     #[test]

@@ -13,13 +13,13 @@ use rune::{El, TextStyle, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, IconButton, IconButtonVariant, Progress};
 
 use super::{self as picker, PickerModel, cancel, choose};
-use crate::desktop::i18n::{tr, tr_fill};
+use crate::desktop::i18n::{language_label, tr, tr_fill};
 use crate::rune_ui::Ui;
 use crate::rune_ui::controls::{ButtonKind, Paint, PushSize, button, status_dot};
 use crate::transcription::model_benchmarks::ErrorMetric;
 use crate::transcription::models::{
     self as transcription_models, AUTO_LANGUAGE, ModelDefinition, ModelRef, ModelRuntime,
-    Recommendation, TranscriptionModelId, VocabularyUse, language_name,
+    Recommendation, TranscriptionModelId, VocabularyUse,
 };
 
 /// The one state a model shows.
@@ -182,7 +182,7 @@ pub(super) fn language_count(def: &ModelDefinition) -> usize {
 /// "English" for a one-language model, else how many.
 pub(super) fn languages_label(def: &ModelDefinition) -> String {
     match def.language_choices().as_slice() {
-        [only] | [only, AUTO_LANGUAGE] => language_name(only).to_owned(),
+        [only] | [only, AUTO_LANGUAGE] => language_label(only).to_owned(),
         _ => language_count(def).to_string(),
     }
 }
@@ -287,7 +287,7 @@ pub(super) fn title(language: &str) -> String {
     } else {
         crate::desktop::i18n::tr_named(
             "Speech model for {language}",
-            &[("language", language_name(language))],
+            &[("language", language_label(language))],
         )
     }
 }

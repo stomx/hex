@@ -330,7 +330,7 @@ pub(super) fn metadata(model: &ModelDefinition) -> String {
         .into_iter()
         .find(|import| import.definition.id == model.id);
     let languages = match model.languages.as_ref() {
-        [only] => crate::transcription::models::language_name(only).to_owned(),
+        [only] => crate::desktop::i18n::language_label(only).to_owned(),
         languages => crate::desktop::i18n::tr_fill("{} languages", &languages.len().to_string()),
     };
     let origin = import.as_ref().and_then(|import| import.origin.clone());

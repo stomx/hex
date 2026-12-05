@@ -10,9 +10,9 @@ use rune_kit::{Button, ButtonVariant, ControlSize};
 
 use super::Ui;
 use super::controls::Paint;
-use crate::desktop::i18n::{tr, tr_named};
+use crate::desktop::i18n::{language_label, tr, tr_named};
 use crate::transcription::model_details::{ModelDetails, details};
-use crate::transcription::models::{ModelDefinition, TranscriptionModelId, language_name};
+use crate::transcription::models::{ModelDefinition, TranscriptionModelId};
 
 /// Which card's details are open, and whether its benchmark table is.
 #[derive(Default)]
@@ -82,7 +82,7 @@ pub(super) fn section(ui: &Ui, p: Paint, model: &ModelDefinition) -> Option<El> 
     let languages = model
         .languages
         .iter()
-        .map(|code| language_name(code))
+        .map(|code| language_label(code))
         .collect::<Vec<_>>()
         .join(", ");
     let memory = match details.peak_memory {
@@ -160,7 +160,7 @@ fn published(ui: &Ui, p: Paint, details: &ModelDetails) -> El {
                     .key(format!("published-{code}"))
                     .gap(12.0)
                     .child(
-                        text(language_name(code))
+                        text(language_label(code))
                             .key("language")
                             .font(p.k.ty.small)
                             .color(p.muted())
