@@ -24,6 +24,7 @@ mod clock;
 mod confirm_cancel;
 mod dictation_menu;
 mod failures;
+mod first_run;
 mod french;
 mod history;
 mod hud_height;
@@ -458,6 +459,7 @@ pub(super) fn all_translations() -> impl Iterator<Item = &'static (&'static str,
         .chain(agents::TRANSLATIONS)
         .chain(failures::TRANSLATIONS)
         .chain(onboarding::TRANSLATIONS)
+        .chain(first_run::TRANSLATIONS)
         .chain(menu::TRANSLATIONS)
         .chain(history::TRANSLATIONS)
         .chain(screenshots::TRANSLATIONS)

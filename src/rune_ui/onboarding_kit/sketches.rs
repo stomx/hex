@@ -10,7 +10,7 @@
 use std::collections::VecDeque;
 use std::sync::OnceLock;
 
-use crate::desktop::i18n::tr;
+use crate::desktop::i18n::{tr, tr_fill, tr_named};
 use rune::{El, TextStyle, Transition, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize};
 
@@ -281,13 +281,19 @@ pub(super) fn progress(p: Paint, s: &Onboard, d: Download) -> El {
 /// `"312 of 731 MB · about 1 min left"`, the time only once the pace is
 /// known.
 fn status(s: &Onboard, d: Download) -> String {
-    let mb = |bytes: u64| (bytes as f64 / 1e6).round();
-    let bytes = format!("{} of {} MB", mb(d.downloaded), mb(d.total));
+    let mb = |bytes: u64| (bytes as f64 / 1e6).round().to_string();
+    let bytes = tr_named(
+        "{done} of {total} MB",
+        &[("done", &mb(d.downloaded)), ("total", &mb(d.total))],
+    );
     match left(&s.sketches.samples, d) {
-        Some(secs) if secs < 50.0 => format!("{bytes} · less than a minute left"),
+        Some(secs) if secs < 50.0 => format!("{bytes} · {}", tr("less than a minute left")),
         Some(secs) => format!(
-            "{bytes} · about {} min left",
-            (secs / 60.0).round().max(1.0)
+            "{bytes} · {}",
+            tr_fill(
+                "about {} min left",
+                &(secs / 60.0).round().max(1.0).to_string()
+            )
         ),
         None => bytes,
     }
@@ -344,6 +350,31 @@ mod tests {
             total: 731_000_000,
         });
         s
+    }
+
+    #[test]
+    fn the_time_left_is_in_the_interface_language() {
+        let mut s = waiting();
+        let d = s.download.unwrap();
+        // 100 MB in four seconds leaves 17 s; one MB leaves half an hour.
+        let line = |s: &mut Onboard, from: u64| {
+            s.sketches.samples = VecDeque::from([(0.0, from), (4.0, d.downloaded)]);
+            status(s, d)
+        };
+        crate::desktop::i18n::apply(Some("en"));
+        assert_eq!(
+            line(&mut s, 200_000_000),
+            "300 of 731 MB · less than a minute left"
+        );
+        assert_eq!(
+            line(&mut s, 299_000_000),
+            "300 of 731 MB · about 29 min left"
+        );
+        crate::desktop::i18n::apply(Some("ko"));
+        assert_eq!(line(&mut s, 200_000_000), "300 / 731 MB · 1분 미만 남음");
+        assert_eq!(line(&mut s, 299_000_000), "300 / 731 MB · 약 29분 남음");
+        s.sketches.samples.clear();
+        assert_eq!(status(&s, d), "300 / 731 MB");
     }
 
     #[test]
