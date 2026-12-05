@@ -503,7 +503,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "· %lld개 단계"
+            "value" : "· 남은 단계 %lld개"
           }
         },
         "zh-Hans" : {
@@ -2263,7 +2263,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정 마치기, %lld개 남음"
+            "value" : "설정 마치기, 남은 단계 %lld개"
           }
         },
         "zh-Hans" : {
