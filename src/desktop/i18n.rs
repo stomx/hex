@@ -407,13 +407,12 @@ pub(crate) fn event_age(timestamp_ms: u64) -> String {
 
 pub(crate) fn event_age_at(timestamp_ms: u64, now: u64) -> String {
     let seconds = now.saturating_sub(timestamp_ms) / 1_000;
-    let (template, value) = match seconds {
-        0..=59 => ("{}s ago", seconds),
-        60..=3_599 => ("{}m ago", seconds / 60),
-        3_600..=86_399 => ("{}h ago", seconds / 3_600),
-        _ => ("{}d ago", seconds / 86_400),
-    };
-    tr_fill(template, &value.to_string())
+    match seconds {
+        0..=59 => tr_fill("{}s ago", &seconds.to_string()),
+        60..=3_599 => tr_fill("{}m ago", &(seconds / 60).to_string()),
+        3_600..=86_399 => tr_fill("{}h ago", &(seconds / 3_600).to_string()),
+        _ => tr_fill("{}d ago", &(seconds / 86_400).to_string()),
+    }
 }
 
 fn tables() -> &'static [HashMap<&'static str, &'static str>; 6] {
@@ -630,6 +629,17 @@ mod tests {
         assert_eq!(super::tr_fill("Remove {}?", "x"), "x 제거?");
         super::set_current(super::ENGLISH);
         assert_eq!(super::tr("Don't switch"), "Don't switch");
+    }
+
+    #[test]
+    fn event_ages_translate_with_their_column() {
+        let at = |seconds: u64| super::event_age_at(0, seconds * 1_000);
+        let spans = [30, 5 * 60, 3 * 3_600, 2 * 86_400];
+        super::set_current(super::ENGLISH);
+        assert_eq!(spans.map(at), ["30s ago", "5m ago", "3h ago", "2d ago"]);
+        super::set_current(super::KOREAN_COLUMN);
+        assert_eq!(spans.map(at), ["30초 전", "5분 전", "3시간 전", "2일 전"]);
+        super::set_current(super::ENGLISH);
     }
 
     #[test]
