@@ -10,6 +10,7 @@
 use std::collections::VecDeque;
 use std::sync::OnceLock;
 
+use crate::desktop::i18n::tr;
 use rune::{El, TextStyle, Transition, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize};
 
@@ -253,7 +254,7 @@ pub(super) fn progress(p: Paint, s: &Onboard, d: Download) -> El {
             s,
         ));
     let button = offered(s).then(|| {
-        let label = "Watch another one";
+        let label = tr("Watch another one");
         let button = Button::new(label)
             .variant(ButtonVariant::Neutral)
             .control_size(ControlSize::Small);

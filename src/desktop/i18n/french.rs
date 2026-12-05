@@ -1000,6 +1000,7 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Restart Hex", "Redémarrer Hex"),
     ("Turns on when Hex restarts", "S'active au redémarrage de Hex"),
     ("Skip", "Passer"),
+    ("Watch another one", "Watch another one"),
     ("Hex can't dictate until a speech model is installed", "Hex ne peut pas dicter tant qu'aucun modèle vocal n'est installé"),
     ("Continue without a model", "Continuer sans modèle"),
     ("Dictation won't work until you add a model with Add model file… in Settings.", "La dictée ne fonctionnera pas tant que vous n'aurez pas ajouté un modèle avec Ajouter un fichier de modèle… dans les Réglages."),
