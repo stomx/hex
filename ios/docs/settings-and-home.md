@@ -130,7 +130,7 @@ When it shows by itself (`WhatsNew`, `WhatsNewMoment`):
 
 A release with something new adds one `WhatsNewRelease` at the top of `WhatsNew.releases`
 (its version, then each item's picture name, name, sentence and VoiceOver label, with
-Simplified Chinese in `Localizable.xcstrings`) and its pictures in
+Simplified Chinese and Korean in `Localizable.xcstrings`) and its pictures in
 `Assets.xcassets/WhatsNew/<name>.imageset`. Pictures are crops of real simulator
 screenshots, never drawn: dark (Hex is always dark), one JPEG at 3× (quality 82, 1206 px
 wide on an iPhone 18 Pro), with a `zh-Hans` variant where the picture shows Hex's own words.

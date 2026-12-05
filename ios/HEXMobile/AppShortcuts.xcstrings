@@ -13,6 +13,15 @@
             ]
           }
         },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}로 받아쓰기",
+              "${applicationName} 받아쓰기 시작"
+            ]
+          }
+        },
         "zh-Hans" : {
           "stringSet" : {
             "state" : "translated",
@@ -33,6 +42,15 @@
             "values" : [
               "Warm ${applicationName} keyboard",
               "Start ${applicationName} session"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} 키보드 대기시키기",
+              "${applicationName} 대기 시작"
             ]
           }
         },
