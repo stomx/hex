@@ -62,3 +62,11 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("All computer audio", "Tüm bilgisayar sesi"),
     ("not playing now", "şu an çalmıyor"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Choose meeting audio", "회의 오디오 선택"),
+    ("Record one app or one output device in meetings instead of all computer audio", "회의에서 컴퓨터 전체 오디오 대신 앱 하나 또는 출력 장치 하나를 녹음합니다"),
+    ("All computer audio", "컴퓨터 전체 오디오"),
+    ("not playing now", "현재 재생 중 아님"),
+];

@@ -50,3 +50,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Eller serbest dikte etmeye başlamak için orta fare tuşunu yarım saniye basılı tutun, bitirmek için tekrarlayın. Escape iptal eder",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Middle mouse dictation", "마우스 가운데 버튼 받아쓰기"),
+    ("Hold the middle mouse button for half a second to start dictating hands-free, and again to finish. Escape cancels", "마우스 가운데 버튼을 0.5초 동안 누르고 있으면 핸즈프리 받아쓰기가 시작되고, 다시 누르면 끝납니다. Escape를 누르면 취소됩니다"),
+];

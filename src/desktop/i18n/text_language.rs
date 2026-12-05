@@ -4,9 +4,9 @@
 use super::{TRADITIONAL_CHINESE_COLUMN, column_for_code, is_traditional_chinese, primary_subtag};
 
 /// The language Rune shapes text in, which picks the fonts Han characters
-/// fall back to (#1382): the interface language when it's Chinese or
-/// Japanese, otherwise a Chinese, Japanese, or Korean system locale (Hex has
-/// no Korean interface), so text in it keeps its own forms.
+/// fall back to (#1382): the interface language when it's Chinese, Japanese,
+/// or Korean, otherwise a Chinese, Japanese, or Korean system locale, so
+/// text in it keeps its own forms.
 pub(super) fn for_interface(column: u8, locale: &str) -> Option<&'static str> {
     let tag = locale.split(['.', '@']).next().unwrap_or_default();
     let chinese = |traditional: bool| match traditional {
@@ -16,6 +16,9 @@ pub(super) fn for_interface(column: u8, locale: &str) -> Option<&'static str> {
     };
     if column == column_for_code("ja") {
         return Some("ja");
+    }
+    if column == column_for_code("ko") {
+        return Some("ko");
     }
     if column == column_for_code("zh") {
         return Some("zh-Hans");
@@ -61,6 +64,8 @@ mod tests {
             Some("zh-HK")
         );
         assert_eq!(for_interface(ENGLISH, "ko-KR"), Some("ko"));
+        assert_eq!(for_interface(column_for_code("ko"), "en-US"), Some("ko"));
+        assert_eq!(for_interface(column_for_code("ko"), "ja-JP"), Some("ko"));
         assert_eq!(for_interface(ENGLISH, "ja_JP.UTF-8"), Some("ja"));
         assert_eq!(for_interface(ENGLISH, "zh-Hant-TW"), Some("zh-Hant"));
         assert_eq!(for_interface(column_for_code("de"), "de-DE"), None);

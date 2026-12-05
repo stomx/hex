@@ -88,3 +88,12 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Bu Mac'teki, hiçbir zaman kelime eklemeyen küçük bir modelle İngilizce diktelerden “um”ları, tekrarları ve sesli düzelttiğiniz şeyleri kaldırın",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Clean up what I say", "내 말 정리"),
+    ("Clean up what I say v2", "내 말 정리 v2"),
+    ("Removes ums, repeats, and self-corrections in English, and writes spoken numbers, emails, and links as text", "영어에서 군말, 반복, 스스로 고쳐 말한 부분을 제거하고 말한 숫자, 이메일, 링크를 텍스트로 적습니다"),
+    ("Test the next cleanup model on English dictations, which also writes spoken numbers, emails, and links as text, from a model folder on this computer", "이 컴퓨터의 모델 폴더에서 다음 정리 모델을 영어 받아쓰기에 시험해 봅니다. 이 모델은 말한 숫자, 이메일, 링크도 텍스트로 적습니다"),
+    ("Remove ums, repeats, and things you correct out loud from English dictations, with a small model on this Mac that never adds a word", "이 Mac의 작은 모델로 영어 받아쓰기에서 군말, 반복, 소리 내어 고친 말을 제거합니다. 이 모델은 단어를 절대 추가하지 않습니다"),
+];

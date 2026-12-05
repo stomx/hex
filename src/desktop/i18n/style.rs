@@ -122,3 +122,19 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Style", "Stil"),
     ("After the rewrite", "Yeniden yazmadan sonra"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Dictation style", "받아쓰기 스타일"),
+    ("Format every dictation as Polished, Casual, Notes, or Verbatim, like the iPhone app, without an AI model", "iPhone 앱처럼 AI 모델 없이 모든 받아쓰기를 “다듬은 글”, “캐주얼”, “메모”, “그대로” 중 하나의 형식으로 정리합니다"),
+    ("Polished", "다듬은 글"),
+    ("Casual", "캐주얼"),
+    ("Notes", "메모"),
+    ("Verbatim", "그대로"),
+    ("Full sentences, fillers trimmed", "온전한 문장, 군말 제거"),
+    ("Texting: lowercase start, no final period", "문자 메시지: 소문자로 시작, 마침표 없음"),
+    ("Short lines, a list for several items", "짧은 줄, 항목이 여럿이면 목록"),
+    ("Exact words from the model", "모델이 인식한 그대로의 단어"),
+    ("Style", "스타일"),
+    ("After the rewrite", "다시 쓰기 후"),
+];

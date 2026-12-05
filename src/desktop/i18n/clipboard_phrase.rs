@@ -62,3 +62,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Clipboard phrase", "Pano ifadesi"),
     ("Say \"my clipboard\" while dictating and Hex pastes what you copied there, in quotes", "Dikte ederken “my clipboard” deyin, Hex kopyaladığınız şeyi oraya tırnak içinde yapıştırsın"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Clipboard phrase", "클립보드 문구"),
+    ("Say \"my clipboard\" while dictating and Hex pastes what you copied there, in quotes", "받아쓰기 중 “my clipboard”라고 말하면 복사한 내용이 따옴표로 묶여 붙여넣어집니다"),
+];

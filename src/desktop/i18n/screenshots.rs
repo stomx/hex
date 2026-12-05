@@ -1,7 +1,7 @@
 //! Labs › Screenshots' recording strings and Labs › Auto-close screenshot
 //! cards' card, kept beside [`super::TRANSLATIONS`]
-//! and the French, Portuguese, Russian, Hungarian, and Turkish tables so
-//! those stay under the source cap.
+//! and the French, Portuguese, Russian, Hungarian, Turkish, and Korean tables
+//! so those stay under the source cap.
 
 use std::collections::HashMap;
 
@@ -14,6 +14,7 @@ pub(super) enum Language {
     Russian,
     Hungarian,
     Turkish,
+    Korean,
 }
 
 /// Every `(english, translated)` entry for a one-language table plus all
@@ -197,6 +198,41 @@ pub(super) fn entries(
             super::airpods_stereo::TURKISH,
             super::meeting_events::TURKISH,
             super::rise_and_fall::TURKISH,
+        ],
+        Language::Korean => &[
+            KOREAN,
+            super::agents::KOREAN,
+            super::signature::KOREAN,
+            super::clipboard_phrase::KOREAN,
+            super::style::KOREAN,
+            super::hud_height::KOREAN,
+            super::voice_isolation::KOREAN,
+            super::voice_remote::KOREAN,
+            super::cleanup::KOREAN,
+            super::calls::KOREAN,
+            super::transcript_edits::KOREAN,
+            super::routing::KOREAN,
+            super::meeting_audio_source::KOREAN,
+            super::meeting_menu_bar_timer::KOREAN,
+            super::dictation_menu::KOREAN,
+            super::meeting_mute::KOREAN,
+            super::meeting_radar::KOREAN,
+            super::meeting_shortcut::KOREAN,
+            super::middle_mouse::KOREAN,
+            super::shortcut_paste::KOREAN,
+            super::last_session::KOREAN,
+            super::speaker_names::KOREAN,
+            super::model_switch::KOREAN,
+            super::confirm_cancel::KOREAN,
+            super::chinese_output::KOREAN,
+            super::unified_capture::KOREAN,
+            super::classic_indicator::KOREAN,
+            super::meet_app::KOREAN,
+            super::bluetooth_warm::KOREAN,
+            super::airpods_direct::KOREAN,
+            super::airpods_stereo::KOREAN,
+            super::meeting_events::KOREAN,
+            super::rise_and_fall::KOREAN,
         ],
     };
 
@@ -418,4 +454,38 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Couldn't paste image", "Görüntü yapıştırılamadı"),
     ("Auto-close screenshot cards", "Ekran görüntüsü kartlarını otomatik kapat"),
     ("Close each screenshot card in the corner by itself after five seconds, unless your pointer is on it", "Köşedeki her ekran görüntüsü kartını, işaretçi üzerinde değilse beş saniye sonra kendiliğinden kapatır"),
+];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Scale Retina to 1x", "Retina를 1x로 축소"),
+    ("Max resolution", "최대 해상도"),
+    ("Frame rate", "프레임 속도"),
+    ("Quality", "품질"),
+    ("30 fps", "30 fps"),
+    ("60 fps", "60 fps"),
+    ("High", "높음"),
+    ("Medium", "보통"),
+    ("Low", "낮음"),
+    ("1440p", "1440p"),
+    ("1080p", "1080p"),
+    ("720p", "720p"),
+    ("Full screen", "전체 화면"),
+    ("No microphone", "마이크 없음"),
+    ("Computer audio", "컴퓨터 오디오"),
+    ("Options", "옵션"),
+    ("Same as dictation", "받아쓰기와 동일"),
+    ("Record computer audio", "컴퓨터 오디오 녹음"),
+    ("Display {}", "디스플레이 {}"),
+    ("Export size", "내보내기 크기"),
+    ("Pause", "일시 정지"),
+    ("Open folder", "폴더 열기"),
+    ("Open in Preview", "미리보기에서 열기"),
+    ("Open in default viewer", "기본 뷰어에서 열기"),
+    ("Delete image", "이미지 삭제"),
+    ("Couldn't open", "열 수 없음"),
+    ("No image on clipboard", "클립보드에 이미지 없음"),
+    ("Couldn't paste image", "이미지를 붙여넣을 수 없음"),
+    ("Auto-close screenshot cards", "스크린샷 카드 자동 닫기"),
+    ("Close each screenshot card in the corner by itself after five seconds, unless your pointer is on it", "포인터가 올려져 있지 않으면 모서리의 각 스크린샷 카드를 5초 후 자동으로 닫습니다"),
 ];

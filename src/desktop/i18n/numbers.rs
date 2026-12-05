@@ -23,7 +23,7 @@ pub(crate) fn decimal_comma() -> bool {
 }
 
 /// A count with its thousands grouped for the active language: `1,284` in
-/// English and Chinese or Japanese, `1.284` in German, Spanish,
+/// English, Chinese, Japanese, and Korean, `1.284` in German, Spanish,
 /// Portuguese, and Turkish, and `1 284` with a narrow no-break space in French,
 /// Hungarian, Polish, Russian, and Ukrainian.
 pub(crate) fn grouped(value: u64) -> String {
@@ -82,6 +82,7 @@ mod tests {
             ("pl", true),
             ("pt", true),
             ("tr", true),
+            ("ko", false),
             ("ru", true),
             ("uk", true),
             ("en", false),
@@ -104,6 +105,7 @@ mod tests {
             ("es", "1.284"),
             ("pt", "1.284"),
             ("tr", "1.284"),
+            ("ko", "1,284"),
             ("fr", "1\u{202f}284"),
             ("hu", "1\u{202f}284"),
             ("pl", "1\u{202f}284"),

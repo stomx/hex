@@ -43,3 +43,9 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
         "Mikrofon Modu'nun Ses Yalıtımı'nı açıp arka plan gürültüsünü kesebilmesi için dikteyi Apple'ın ses işleme özelliğiyle kaydedin.",
     ),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Voice isolation", "음성 분리"),
+    ("Record dictation through Apple's voice processing so Mic Mode can turn on Voice Isolation and cut background noise.", "Apple의 음성 처리를 통해 받아쓰기를 녹음하여 마이크 모드에서 음성 분리를 켜고 배경 소음을 줄일 수 있게 합니다."),
+];

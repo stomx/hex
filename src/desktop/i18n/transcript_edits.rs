@@ -80,3 +80,18 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Its summary and chapters will be removed. Summarize again for a fresh one.", "Özeti ve bölümleri kaldırılacak. Yenisi için tekrar özetleyin."),
     ("Lines could not be deleted.", "Satırlar silinemedi."),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Delete transcript lines", "전사문 줄 삭제"),
+    ("Select lines in a saved meeting transcript and delete them. Summaries, copies, and the Markdown file use what's left", "저장된 회의 전사문에서 줄을 선택해 삭제합니다. 요약, 복사본, Markdown 파일에는 남은 내용이 사용됩니다"),
+    ("Select lines", "줄 선택"),
+    ("{} lines selected", "{}줄 선택됨"),
+    ("1 line selected", "1줄 선택됨"),
+    ("Delete lines…", "줄 삭제…"),
+    ("Delete {} lines", "{}줄 삭제"),
+    ("Delete 1 line", "1줄 삭제"),
+    ("Select the lines to delete.", "삭제할 줄을 선택하세요."),
+    ("Its summary and chapters will be removed. Summarize again for a fresh one.", "요약과 챕터가 제거됩니다. 새로 만들려면 다시 요약하세요."),
+    ("Lines could not be deleted.", "줄을 삭제할 수 없습니다."),
+];

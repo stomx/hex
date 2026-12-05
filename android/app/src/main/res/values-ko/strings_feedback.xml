@@ -1,0 +1,37 @@
+<resources>
+    <!-- “피드백 보내기” 양식(한국어). -->
+    <string name="feedback_send_feedback">피드백 보내기</string>
+    <string name="feedback_problem">문제</string>
+    <string name="feedback_idea">아이디어</string>
+    <string name="feedback_question">질문</string>
+    <string name="feedback_other">기타</string>
+    <string name="feedback_subject">제목(선택 사항)</string>
+    <string name="feedback_message">어떤 일이 있었는지, 또는 무엇을 원하는지 알려 주세요</string>
+    <string name="feedback_count">%2$s자 중 %1$s자</string>
+    <string name="feedback_pictures">사진</string>
+    <string name="feedback_add">추가</string>
+    <string name="feedback_add_picture">사진 추가</string>
+    <string name="feedback_picture">사진 %1$d</string>
+    <string name="feedback_remove_picture">사진 %1$d 제거</string>
+    <string name="feedback_window_note">첫 번째 사진은 이 화면을 열었을 때의 Hex 모습입니다. 홈에 표시된 받아쓰기 내용은 제외됩니다.</string>
+    <string name="feedback_picture_unreadable">해당 사진을 열 수 없습니다.</string>
+    <string name="feedback_email">답장받을 이메일(선택 사항)</string>
+    <string name="feedback_sends_email">전송을 탭하면 Hex가 메시지, 위의 사진, 이메일, Hex 버전과 받아쓰기에 사용하는 언어 및 음성 인식 모델, 휴대전화 모델, Android 버전 및 언어, 이 화면을 연 위치, 그리고 보고서를 하나로 묶는 임의의 설치 ID를 Anomaly의 피드백 수신함(Bellhop)으로 보냅니다. 다른 곳에서 받아쓰거나 입력한 내용은 전송되지 않습니다.</string>
+    <string name="feedback_sends_anonymous">전송을 탭하면 Hex가 메시지, 위의 사진, Hex 버전과 받아쓰기에 사용하는 언어 및 음성 인식 모델, 휴대전화 모델, Android 버전 및 언어, 이 화면을 연 위치를 Anomaly의 피드백 수신함(Bellhop)으로 보냅니다. 이메일이 없으면 익명으로 전송되며, 설치 ID도 전송되지 않고 답변을 받을 수 없습니다. 다른 곳에서 받아쓰거나 입력한 내용은 전송되지 않습니다.</string>
+    <string name="feedback_send">전송</string>
+    <string name="feedback_sending">전송 중… %1$d%%</string>
+    <string name="feedback_retrying">전송 중… 다시 시도하는 중</string>
+    <string name="feedback_message_too_long">메시지가 너무 깁니다. 20,000자 미만으로 줄여 주세요.</string>
+    <string name="feedback_pictures_too_large">사진의 전체 크기가 너무 큽니다. 하나를 제거하고 다시 시도하세요.</string>
+    <string name="feedback_invalid_email">이메일 주소가 올바르지 않은 것 같습니다. 수정하거나, 지우고 이메일 없이 전송하세요.</string>
+    <string name="feedback_offline">전송할 수 없습니다. 휴대전화가 오프라인인 것 같습니다. 메시지는 그대로 남아 있으니 연결되면 다시 시도하세요.</string>
+    <string name="feedback_too_large">전송하기에는 너무 큽니다. 사진을 제거하거나 더 작은 사진을 추가한 후 다시 시도하세요.</string>
+    <string name="feedback_unsupported_image">사진 중 하나를 읽을 수 없습니다. 제거한 후 다시 시도하세요.</string>
+    <string name="feedback_try_later">지금은 보고서가 너무 많습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="feedback_unavailable">이 버전의 Hex에서는 피드백을 사용할 수 없습니다.</string>
+    <string name="feedback_failed">피드백을 전송할 수 없습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="feedback_thanks_title">피드백을 보내 주셔서 감사합니다</string>
+    <string name="feedback_thanks_email">Hex 팀에 전달되었습니다. 답변이 있으면 이메일(%1$s)로 연락드리며, 해당 이메일에서 주소를 한 번 확인해야 합니다. 아직 이메일이 발송되지 않았습니다.</string>
+    <string name="feedback_thanks_anonymous">Hex 팀에 전달되었습니다. 이메일을 추가하지 않아 익명으로 전송되었으므로 답변을 받을 수 없습니다.</string>
+    <string name="feedback_thanks">Hex 팀에 전달되었습니다.</string>
+</resources>

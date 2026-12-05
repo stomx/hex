@@ -138,3 +138,25 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
     ("Install agent skill from Annotate", "Ajan becerisini Annotate'ten yükle"),
     ("Adds an Agents section to the Annotate pane that writes the hex-annotate skill into Claude Code, Codex, OpenCode, or Pi, and on macOS links hex onto PATH", "Annotate bölmesine, hex-annotate becerisini Claude Code, Codex, OpenCode veya Pi'ye yazan bir Ajanlar bölümü ekler ve macOS'te hex'i PATH'e bağlar"),
 ];
+
+#[rustfmt::skip]
+pub(super) const KOREAN: &[(&str, &str)] = &[
+    ("Agents", "에이전트"),
+    ("Let coding agents read your captures with the hex-annotate skill", "hex-annotate 스킬로 코딩 에이전트가 캡처를 읽을 수 있게 합니다"),
+    ("Not found", "찾을 수 없음"),
+    ("Installed", "설치됨"),
+    ("Update available", "업데이트 가능"),
+    ("Managed elsewhere", "다른 곳에서 관리됨"),
+    ("Install with the skills CLI", "skills CLI로 설치"),
+    ("For skills you manage yourself", "직접 관리하는 스킬용"),
+    ("Command-line tool", "명령줄 도구"),
+    ("Installed at {}", "설치 위치: {}"),
+    ("Owned by another program", "다른 프로그램이 소유함"),
+    ("{} isn't on your PATH", "PATH에 없음: {}"),
+    ("Move Hex to Applications first", "먼저 Hex를 응용 프로그램 폴더로 이동하세요"),
+    ("The skill's zoom, inspect, and frames commands need Labs › Agent tools for captures on", "스킬의 zoom, inspect, frames 명령을 사용하려면 Labs › 캡처용 에이전트 도구가 켜져 있어야 합니다"),
+    ("Couldn't install the skill: {}", "스킬을 설치할 수 없습니다: {}"),
+    ("Couldn't link the command-line tool: {}", "명령줄 도구를 연결할 수 없습니다: {}"),
+    ("Install agent skill from Annotate", "Annotate에서 에이전트 스킬 설치"),
+    ("Adds an Agents section to the Annotate pane that writes the hex-annotate skill into Claude Code, Codex, OpenCode, or Pi, and on macOS links hex onto PATH", "Annotate 패널에 에이전트 섹션을 추가합니다. 이 섹션은 hex-annotate 스킬을 Claude Code, Codex, OpenCode 또는 Pi에 설치하고, macOS에서는 hex를 PATH에 연결합니다"),
+];
