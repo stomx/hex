@@ -52,5 +52,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("AirPods direct microphone", "AirPods 직접 마이크"),
-    ("Use your AirPods microphone directly over Bluetooth without switching headphones into call-quality audio.", "헤드폰을 통화 품질 오디오로 전환하지 않고 Bluetooth로 AirPods 마이크를 직접 사용합니다."),
+    ("Use your AirPods microphone directly over Bluetooth without switching headphones into call-quality audio.", "헤드폰을 통화 음질로 전환하지 않고 Bluetooth로 AirPods 마이크를 직접 사용합니다."),
 ];
