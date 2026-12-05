@@ -493,5 +493,5 @@ pub(super) const KOREAN: &[(&str, &str)] = &[
     ("No image on clipboard", "클립보드에 이미지 없음"),
     ("Couldn't paste image", "이미지를 붙여넣을 수 없음"),
     ("Auto-close screenshot cards", "스크린샷 카드 자동 닫기"),
-    ("Close each screenshot card in the corner by itself after five seconds, unless your pointer is on it", "포인터가 올려져 있지 않으면 모서리의 각 스크린샷 카드를 5초 후 자동으로 닫습니다"),
+    ("Close each screenshot card in the corner by itself after five seconds, unless your pointer is on it", "포인터를 올려 두지 않으면 모서리의 각 스크린샷 카드를 5초 후 자동으로 닫습니다"),
 ];

@@ -124,7 +124,7 @@ const KOREAN_WORDS: Words = Words {
     left_field: "이 메시지를 읽을 사람이 아무도 없습니다.",
     blocked_field: "{boss}님에게 메시지를 보낼 수 없습니다.",
     undelivered_field: "메시지가 전달되지 않고 있습니다.",
-    renamed: "{who}님이 대화 이름을 \u{201c}{name}\u{201d}(으)로 변경했습니다",
+    renamed: "{who}님이 대화 이름을 변경했습니다: \u{201c}{name}\u{201d}",
     seconds: "{n}초",
     no_typos: "오타 없음",
     one_typo: "오타 1개",
