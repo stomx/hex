@@ -485,6 +485,11 @@ pub(in crate::rune_ui) fn fixture_resume(ui: &mut Ui, page: Page) {
     if page == Page::Ready {
         s.jump_to_ready();
     }
+    // `HEX_DEMO_SECS=6` shows the demo's `"Without Hex"` six seconds in
+    // rather than the page's end, to see a typo or a correction mid-way.
+    let part_way = (page == Page::Demo)
+        .then(|| std::env::var("HEX_DEMO_SECS").ok()?.parse::<f64>().ok())
+        .flatten();
     for _ in 0..64 {
         if reached(s) {
             break;
@@ -493,6 +498,13 @@ pub(in crate::rune_ui) fn fixture_resume(ui: &mut Ui, page: Page) {
             break;
         };
         s.now += next;
+        if let Some(secs) = part_way
+            && let Some(from) = s.beat.demo().and_then(|demo| demo.typing_from())
+        {
+            s.now = from + secs;
+            poll(ui, &mut tx);
+            return;
+        }
     }
     if page == Page::Try {
         super::game::step(s, s.now);
