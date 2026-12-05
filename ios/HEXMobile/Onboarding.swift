@@ -300,6 +300,16 @@ private struct OnboardingSetupPage: View {
     let onRetry: () -> Void
     let onNext: () -> Void
 
+    /// "Downloading [English] speech model" around the chip, in the order each language reads it.
+    private var modelStatus: (before: String, after: String) {
+        let chip = OnboardingChipSentence.marker
+        return OnboardingChipSentence.parts(
+            of: model.isReady ? String(localized: "Ready \(chip) speech model")
+                : model.downloads ? String(localized: "Downloading \(chip) speech model")
+                : String(localized: "Preparing \(chip) speech model")
+        )
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             Spacer(minLength: 24)
@@ -310,9 +320,9 @@ private struct OnboardingSetupPage: View {
                 OnboardingTitle("Setting up Hex")
                     .onboardingStagger(1)
                 HStack(spacing: 6) {
-                    Text(model.isReady ? "Ready" : model.downloads ? "Downloading" : "Preparing")
+                    if !modelStatus.before.isEmpty { Text(modelStatus.before) }
                     OnboardingLanguageCapsule(language: model.language)
-                    Text("speech model")
+                    if !modelStatus.after.isEmpty { Text(modelStatus.after) }
                 }
                 .font(.body)
                 .foregroundStyle(HexTheme.textMuted)
