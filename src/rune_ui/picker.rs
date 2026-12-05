@@ -23,11 +23,10 @@ use super::controls::{
 use super::lists::{Tone, error_panel};
 use super::{Modal, Request, Ui};
 use crate::app_settings::AppSettings;
-use crate::desktop::i18n::{tr, tr_fill, tr_named};
+use crate::desktop::i18n::{language_label, tr, tr_fill, tr_named};
 use crate::transcription::models::{
     self as transcription_models, AUTO_LANGUAGE, BenchmarkRecord, ModelDefinition,
     ModelPreparationStage, ModelRef, Recommendation, TranscriptionModelId, TranscriptionSelection,
-    language_name,
 };
 
 const PANEL_WIDTH: f32 = compare::WIDTH;
@@ -309,7 +308,7 @@ pub(super) fn benchmark_rate(record: &BenchmarkRecord) -> String {
 /// source did not record reads as unknown.
 pub(super) fn benchmark_detail(record: &BenchmarkRecord) -> String {
     let mut parts = vec![
-        language_name(record.language).to_owned(),
+        language_label(record.language).to_owned(),
         record
             .dataset
             .map_or_else(|| tr("Dataset unknown").to_owned(), str::to_owned),
@@ -504,8 +503,8 @@ pub(super) fn fallback_note(ui: &Ui) -> Option<String> {
                     "model",
                     &transcription_models::definition(fallback.model).name,
                 ),
-                ("previous", language_name(&fallback.from)),
-                ("language", language_name(&selection.language)),
+                ("previous", language_label(&fallback.from)),
+                ("language", language_label(&selection.language)),
             ],
         )
     })
@@ -531,12 +530,12 @@ pub(super) fn delete(ui: &mut Ui, id: TranscriptionModelId) {
 /// The comparison header's interactive `Speech model for [Language ▾]` line.
 fn compare_heading(ui: &Ui, p: Paint, language: &str, menus: &mut Vec<El>) -> El {
     let codes = language_choices(ui);
-    let labels: Vec<&'static str> = codes.iter().copied().map(language_name).collect();
+    let labels: Vec<&'static str> = codes.iter().copied().map(language_label).collect();
     let selected = codes.iter().position(|code| *code == language).unwrap_or(0);
     let current = labels
         .get(selected)
         .copied()
-        .unwrap_or_else(|| language_name(language));
+        .unwrap_or_else(|| language_label(language));
     let menu = super::Menu::Pick("picker-language");
     let open = ui.open == Some(menu);
     let choices = codes.clone();
@@ -550,7 +549,7 @@ fn compare_heading(ui: &Ui, p: Paint, language: &str, menus: &mut Vec<El>) -> El
             if let Some(code) = choices
                 .iter()
                 .copied()
-                .find(|code| language_name(code) == value)
+                .find(|code| language_label(code) == value)
             {
                 set_picker_language(ui, code);
             } else {
@@ -787,7 +786,7 @@ fn sort_filter_row(ui: &Ui, p: Paint, language: &str) -> El {
     } else {
         tr_named(
             "Only models that support {language}",
-            &[("language", language_name(language))],
+            &[("language", language_label(language))],
         )
     };
     let toggle = pressable_row(

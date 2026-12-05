@@ -144,7 +144,7 @@ fn language(
     save: impl Fn(&mut Ui, Option<KeyboardModelChoice>) + Clone + 'static,
     layer: &mut Vec<El>,
 ) -> El {
-    let current = transcription_models::language_name(&choice.language);
+    let current = crate::desktop::i18n::language_label(&choice.language);
     let codes = transcription_models::menu_order(
         &transcription_models::definition(choice.model).language_choices(),
     );
@@ -157,7 +157,7 @@ fn language(
             let save = save.clone();
             let model = choice.model;
             Choice {
-                label: transcription_models::language_name(code).to_owned(),
+                label: crate::desktop::i18n::language_label(code).to_owned(),
                 detail: None,
                 selected: code == choice.language,
                 choose: Box::new(move |ui| {

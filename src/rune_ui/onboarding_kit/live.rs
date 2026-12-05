@@ -356,7 +356,7 @@ pub(in crate::rune_ui) fn open(ui: &mut Ui) {
         Some(&choice)
     };
     // Replaces the previous run's label; an English-only run clears it.
-    set_other_label(other.map(|other| transcription_models::language_name(&other.language)));
+    set_other_label(other.map(|other| crate::desktop::i18n::language_label(&other.language)));
     let had_model = installed(ui, &choice);
     let status = ui.platform.setup_status(had_model);
     let mic_granted = status.microphone == crate::desktop::onboarding::PermissionState::Ready;
