@@ -49,7 +49,7 @@
           "stringSet" : {
             "state" : "translated",
             "values" : [
-              "${applicationName} 키보드 대기시키기",
+              "${applicationName} 키보드 미리 준비하기",
               "${applicationName} 대기 시작"
             ]
           }
