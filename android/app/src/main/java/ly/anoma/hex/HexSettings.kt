@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -831,7 +832,8 @@ internal fun HexSettings(setup: Setup, speech: SpeechPreferences, typing: Typing
 @Composable internal fun Label(text: String, size: Int = 16, weight: FontWeight = FontWeight.Normal,
                               muted: Boolean = false, inverted: Boolean = false, lines: Int = 1, mod: Modifier = Modifier) {
     BasicText(text, mod, style = TextStyle(fontFamily = inter, fontWeight = weight, fontSize = size.sp,
-        lineHeight = (size + 5).sp, lineBreak = phraseBreaks,
+        lineHeight = (size + 5).sp,
+        lineBreak = if (LocalConfiguration.current.isKorean()) phraseBreaks else LineBreak.Unspecified,
         color = colorResource(if (inverted) R.color.page else if (muted) R.color.quiet else R.color.ink)),
         maxLines = lines, overflow = TextOverflow.Ellipsis)
 }
@@ -866,10 +868,11 @@ private fun reflow(lines: List<String>) = buildString {
     Spacer(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(colorResource(R.color.rule)))
 }
 /** A row's line limits are for the default text size: with a larger system font the same words need more lines, and
- * a row's height isn't fixed, so the limits grow with it rather than cutting the words to "…". */
+ * a row's height isn't fixed, so the limits grow with it rather than cutting the words to "…". Korean only: every
+ * other language keeps the limits it had. */
 @Composable private fun scaledLines(lines: Int): Int {
     val scale = LocalDensity.current.fontScale
-    return if (lines == Int.MAX_VALUE || scale < 1.15f) lines else ceil(lines * scale).toInt()
+    return if (lines == Int.MAX_VALUE || scale < 1.15f || !LocalConfiguration.current.isKorean()) lines else ceil(lines * scale).toInt()
 }
 @Composable private fun RowScope.RowTitle(title: String, note: String?, noteLines: Int = 2, titleLines: Int = 1) {
     Column(Modifier.weight(1f)) {
