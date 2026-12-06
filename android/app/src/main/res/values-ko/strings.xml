@@ -273,7 +273,7 @@
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">키 입력 진동 세기</string>
     <string name="key_vibration_detail">휴대전화 설정 대신 지정한 세기로 키 입력 시 진동합니다. 햅틱 및 터치 피드백 설정을 따릅니다</string>
-    <string name="key_vibration_unsupported">이 휴대전화는 진동 세기를 바꿀 수 없으므로 키는 기본 탭 진동을 유지합니다</string>
+    <string name="key_vibration_unsupported">이 휴대전화는 진동 세기를 바꿀 수 없으므로 키는 기본 진동을 유지합니다</string>
     <string name="key_vibration_percent">%1$d%%</string>
     <string name="key_colors">키 색상</string>
     <string name="key_color">색상</string>
@@ -297,7 +297,7 @@
     <string name="words_problem_no_letters">Hex가 듣는 단어에는 글자나 숫자가 하나 이상 있어야 합니다.</string>
     <string name="words_problem_hidden">보이지 않는 문자가 포함되어 있습니다.</string>
     <string name="words_problem_too_long">너무 깁니다. 듣는 단어는 128자, 쓸 내용은 1,000자까지 가능합니다.</string>
-    <string name="words_problem_too_many_words">듣는 단어는 최대 8개까지입니다.</string>
+    <string name="words_problem_too_many_words">듣는 단어는 한 항목에 최대 8단어까지입니다.</string>
     <string name="words_problem_blank">내용을 입력하세요. 말한 단어를 지우는 기능은 아직 지원하지 않습니다.</string>
     <string name="words_problem_duplicate">이미 이 단어를 바꾸도록 설정되어 있습니다.</string>
     <string name="words_problem_full">목록에는 단어 바꾸기를 1,000개까지 저장할 수 있습니다.</string>

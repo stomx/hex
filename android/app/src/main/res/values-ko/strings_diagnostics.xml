@@ -31,7 +31,7 @@
     <string name="diagnostics_tap_click">클릭</string>
     <string name="diagnostics_tap_tick">틱</string>
     <string name="diagnostics_tap_predefined" formatted="false">%1$s: Android의 %2$s</string>
-    <string name="diagnostics_tap_pulse" formatted="false">%1$s: 이 휴대전화는 Android의 %4$s 효과를 제공하지 않으므로 %3$s %2$d ms 펄스를 사용합니다</string>
+    <string name="diagnostics_tap_pulse" formatted="false">%1$s: 이 휴대전화는 Android의 %4$s 효과를 제공하지 않으므로 %3$s %2$d ms 진동을 사용합니다</string>
     <string name="diagnostics_tap_default_strength">휴대전화 기본 세기로</string>
     <string name="diagnostics_tap_strength" formatted="false">%1$d%% 세기로</string>
     <string name="diagnostics_pulse">더 강한 진동</string>
