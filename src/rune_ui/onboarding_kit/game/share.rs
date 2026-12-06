@@ -2,7 +2,7 @@
 //! the run destroyed, the best score, and the transcript of what was said.
 
 use super::*;
-use crate::desktop::i18n::{tr_fill, tr_named};
+use crate::desktop::i18n::{tr_fill_ko, tr_ko, tr_named};
 
 /// How the share card stacks up: its transcript's height (0 for none),
 /// whether that scrolls, whether it's signed, and its whole height.
@@ -42,7 +42,7 @@ fn share_layout(p: Paint, g: &Play) -> ShareLayout {
 fn said_lines(c: &Cleared) -> (String, String) {
     (
         format!("{}: {}", c.notice.from, c.notice.body),
-        format!("{}: {}", tr("You"), c.reply),
+        format!("{}: {}", tr_ko("You"), c.reply),
     )
 }
 
@@ -292,7 +292,7 @@ pub(super) fn share<S: 'static>(
                 .child(stat("keys", keys.to_string(), tr("keys typed")))
                 .child(stat(
                     "time",
-                    tr_fill("{} s", &format!("{secs:.1}")),
+                    tr_fill_ko("{} s", &format!("{secs:.1}")),
                     tr("start to finish"),
                 )),
         )
@@ -435,6 +435,6 @@ mod tests {
         assert_eq!(line(9, 5), "최고 기록 경신 · 이전 기록 5");
         assert_eq!(line(5, 5), "최고 기록과 같음");
         assert_eq!(line(3, 5), "내 최고 기록은 5");
-        assert_eq!(tr_fill("{} s", "12.3"), "12.3초");
+        assert_eq!(tr_fill_ko("{} s", "12.3"), "12.3초");
     }
 }

@@ -38,4 +38,14 @@ final class HexThemeTests: XCTestCase {
         XCTAssertEqual(HexTheme.formatRemaining(5_400, locale: korean), "1시간 30분")
         XCTAssertEqual(HexTheme.formatRemaining(75, locale: korean), "1:15")
     }
+
+    func testKoreanOnlyWordsStayEnglishInEveryOtherLanguage() {
+        for identifier in ["en", "zh-Hans", "de", "ja", "tr"] {
+            let locale = Locale(identifier: identifier)
+            XCTAssertEqual(koreanOnly("완료", english: "Done", locale: locale), "Done", identifier)
+        }
+        XCTAssertEqual(koreanOnly("완료", english: "Done", locale: korean), "완료")
+        XCTAssertTrue(korean.isKorean)
+        XCTAssertFalse(Locale(identifier: "zh-Hans").isKorean)
+    }
 }

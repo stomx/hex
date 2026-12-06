@@ -13,6 +13,17 @@ extension Locale {
     static var hexInterface: Locale {
         Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
     }
+
+    /// Whether this locale is Korean.
+    var isKorean: Bool { language.languageCode?.identifier == "ko" }
+}
+
+/// Words Hex shows in English in every language, and that Korean alone has translated: `translated`
+/// when Hex's words are in Korean, `english` in every other language, as before Korean. A key
+/// other languages already translate on other screens would otherwise start to show that
+/// translation here.
+func koreanOnly(_ translated: @autoclosure () -> String, english: String, locale: Locale = .hexInterface) -> String {
+    locale.isKorean ? translated() : english
 }
 
 /// Short messages for the errors Hex shows people, in the app and the keyboard. Never a

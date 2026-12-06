@@ -5669,18 +5669,32 @@
         }
       }
     },
+    "Downloading" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载"
+          }
+        }
+      }
+    },
+    "speech model" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语音模型"
+          }
+        }
+      }
+    },
     "Ready %@ speech model" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 음성 인식 모델 준비됨"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "就绪 %@ 语音模型"
           }
         }
       }
@@ -5692,12 +5706,6 @@
             "state" : "translated",
             "value" : "%@ 음성 인식 모델 다운로드 중"
           }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在下载 %@ 语音模型"
-          }
         }
       }
     },
@@ -5707,12 +5715,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 음성 인식 모델 준비하는 중"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在准备 %@ 语音模型"
           }
         }
       }

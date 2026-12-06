@@ -1,7 +1,7 @@
 //! The onboarding options, each composed from the kit's pieces on the
 //! full-window page.
 
-use crate::desktop::i18n::tr;
+use crate::desktop::i18n::{tr, tr_ko};
 use rune::{Beat, El, Sequence, Transition, col, el, icon, row, text};
 use rune_kit::{Button, ButtonVariant, glyphs};
 
@@ -83,7 +83,7 @@ pub(super) fn continue_button(p: Paint, s: &Onboard) -> El {
 /// `Skip →`: a quiet way out once the comedy plays.
 pub(super) fn skip_button(p: Paint, s: &Onboard) -> El {
     let font = p.k.ty.small;
-    let label = tr("Skip");
+    let label = tr_ko("Skip");
     let button = Button::new(label)
         .variant(ButtonVariant::GhostFaint)
         .label_with(move |_, ink| {
