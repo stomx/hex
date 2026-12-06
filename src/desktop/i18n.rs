@@ -409,12 +409,40 @@ pub(crate) fn tr_fill(template: &str, value: &str) -> String {
     tr(template).replace("{}", value)
 }
 
+/// [`tr`] for text that Hex shows in English in every interface language and
+/// that Korean alone has translated: Korean looks it up, and every other
+/// language keeps the English, as it did before Korean (the way
+/// [`language_label`] keeps the English language names). A key that other
+/// languages already translate elsewhere would otherwise start to show that
+/// translation here.
+pub(crate) fn tr_ko(english: &str) -> &str {
+    if current() == KOREAN_COLUMN {
+        tr(english)
+    } else {
+        english
+    }
+}
+
+/// [`tr_fill`] for text only Korean translates; see [`tr_ko`].
+pub(crate) fn tr_fill_ko(template: &str, value: &str) -> String {
+    tr_ko(template).replace("{}", value)
+}
+
 /// Translate a template with named `{name}` placeholders and fill them, so
 /// each language can order the values as its grammar needs.
 pub(crate) fn tr_named(template: &str, values: &[(&str, &str)]) -> String {
     values
         .iter()
         .fold(tr(template).to_string(), |text, (name, value)| {
+            text.replace(&format!("{{{name}}}"), value)
+        })
+}
+
+/// [`tr_named`] for text only Korean translates; see [`tr_ko`].
+pub(crate) fn tr_named_ko(template: &str, values: &[(&str, &str)]) -> String {
+    values
+        .iter()
+        .fold(tr_ko(template).to_string(), |text, (name, value)| {
             text.replace(&format!("{{{name}}}"), value)
         })
 }
@@ -649,6 +677,38 @@ mod tests {
         assert_eq!(super::tr_fill("Remove {}?", "x"), "x 제거?");
         super::set_current(super::ENGLISH);
         assert_eq!(super::tr("Don't switch"), "Don't switch");
+    }
+
+    /// The words onboarding showed in English in every language before
+    /// Korean: only Korean looks them up, so another language's own
+    /// translation of the same key (used on other screens) does not start to
+    /// show here.
+    #[test]
+    fn text_only_korean_translates_keeps_the_english_in_every_other_language() {
+        let others = [
+            "en", "pl", "zh", "zh-Hant", "ja", "de", "es", "uk", "pt", "fr", "ru", "hu", "tr",
+        ];
+        for code in others {
+            super::apply(Some(code));
+            for english in ["Skip", "Hold", "and say it.", "You", "Microphone"] {
+                assert_eq!(super::tr_ko(english), english, "{code}: {english}");
+            }
+            assert_eq!(super::tr_fill_ko("{} s", "12.3"), "12.3 s", "{code}");
+            assert_eq!(
+                super::tr_named_ko("{done} of {total} MB", &[("done", "5"), ("total", "9")]),
+                "5 of 9 MB",
+                "{code}"
+            );
+        }
+        super::apply(Some("ko"));
+        assert_eq!(super::tr_ko("Skip"), "건너뛰기");
+        assert_eq!(super::tr_ko("You"), "나");
+        assert_eq!(super::tr_fill_ko("{} s", "12.3"), "12.3초");
+        assert_eq!(
+            super::tr_named_ko("{done} of {total} MB", &[("done", "5"), ("total", "9")]),
+            "5 / 9 MB"
+        );
+        super::apply(Some("en"));
     }
 
     #[test]

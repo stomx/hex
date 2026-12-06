@@ -16,7 +16,7 @@
 //! One thing has the eye at a time; the rest dims, deeply only when the
 //! story freezes.
 
-use crate::desktop::i18n::tr;
+use crate::desktop::i18n::{tr, tr_ko};
 use rune::{Anim, El, MotionIntent, Spring, SpringPair, TextStyle, Transition, col, el, row, text};
 
 use super::super::controls::Paint;
@@ -371,10 +371,10 @@ pub(super) fn heading(p: Paint, s: &Onboard) -> El {
             .gap(8.0)
             .center_y()
             .transition(Transition::opacity())
-            .child(text(tr("Hold")).key("hold").font(LEAD).color(p.muted()))
+            .child(text(tr_ko("Hold")).key("hold").font(LEAD).color(p.muted()))
             .child(keys(p, "keys", &s.caps, s.step() == Step::Hearing))
             .child(
-                text(tr("and say it."))
+                text(tr_ko("and say it."))
                     .key("rest")
                     .font(LEAD)
                     .color(p.muted()),

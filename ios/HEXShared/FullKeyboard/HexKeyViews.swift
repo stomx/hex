@@ -64,7 +64,9 @@ final class HexKeyControl: UIControl {
     }
 
     private func updateAccessibility() {
-        let label = opensHexToDictate ? String(localized: "Open Hex to dictate") : String(localized: "Dictate with Hex")
+        let label = opensHexToDictate
+            ? String(localized: "Open Hex to dictate")
+            : koreanOnly(String(localized: "Dictate with Hex"), english: "Dictate with Hex")
         accessibilityLabel = translatingTo.map { "\(label), \(TranslationPasteChoice.translatingLabel(target: $0))" } ?? label
         accessibilityHint = String(localized: "Tap to dictate, hold to talk, slide for styles")
     }
@@ -298,11 +300,11 @@ final class HexKeyRecordingPanel: UIView {
         well.addSubview(scope)
 
         cancelButton.symbol = "xmark"
-        cancelButton.accessibilityLabel = String(localized: "Cancel dictation")
+        cancelButton.accessibilityLabel = koreanOnly(String(localized: "Cancel dictation"), english: "Cancel dictation")
         cancelButton.addTarget(self, action: #selector(cancel), for: .touchUpInside)
         doneButton.symbol = "checkmark"
         doneButton.isPrimary = true
-        doneButton.accessibilityLabel = String(localized: "Done")
+        doneButton.accessibilityLabel = koreanOnly(String(localized: "Done"), english: "Done")
         doneButton.addTarget(self, action: #selector(done), for: .touchUpInside)
 
         doneSpinner.hidesWhenStopped = true

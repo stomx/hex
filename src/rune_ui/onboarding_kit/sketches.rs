@@ -10,7 +10,7 @@
 use std::collections::VecDeque;
 use std::sync::OnceLock;
 
-use crate::desktop::i18n::{tr, tr_fill, tr_named};
+use crate::desktop::i18n::{tr, tr_fill, tr_named_ko};
 use rune::{El, TextStyle, Transition, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize};
 
@@ -282,7 +282,7 @@ pub(super) fn progress(p: Paint, s: &Onboard, d: Download) -> El {
 /// known.
 fn status(s: &Onboard, d: Download) -> String {
     let mb = |bytes: u64| (bytes as f64 / 1e6).round().to_string();
-    let bytes = tr_named(
+    let bytes = tr_named_ko(
         "{done} of {total} MB",
         &[("done", &mb(d.downloaded)), ("total", &mb(d.total))],
     );

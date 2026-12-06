@@ -300,8 +300,11 @@ private struct OnboardingSetupPage: View {
     let onRetry: () -> Void
     let onNext: () -> Void
 
-    /// "Downloading [English] speech model" around the chip, in the order each language reads it.
-    private var modelStatus: (before: String, after: String) {
+    /// Korean reads "[영어] 음성 인식 모델 다운로드 중", the chip first, which the English words around
+    /// the chip can't express. Only Korean reads these sentences; every other language keeps Hex's
+    /// own words and their order below.
+    private var koreanModelStatus: (before: String, after: String)? {
+        guard Locale.hexInterface.isKorean else { return nil }
         let chip = OnboardingChipSentence.marker
         return OnboardingChipSentence.parts(
             of: model.isReady ? String(localized: "Ready \(chip) speech model")
@@ -320,9 +323,15 @@ private struct OnboardingSetupPage: View {
                 OnboardingTitle("Setting up Hex")
                     .onboardingStagger(1)
                 HStack(spacing: 6) {
-                    if !modelStatus.before.isEmpty { Text(modelStatus.before) }
-                    OnboardingLanguageCapsule(language: model.language)
-                    if !modelStatus.after.isEmpty { Text(modelStatus.after) }
+                    if let status = koreanModelStatus {
+                        if !status.before.isEmpty { Text(status.before) }
+                        OnboardingLanguageCapsule(language: model.language)
+                        if !status.after.isEmpty { Text(status.after) }
+                    } else {
+                        Text(model.isReady ? "Ready" : model.downloads ? "Downloading" : "Preparing")
+                        OnboardingLanguageCapsule(language: model.language)
+                        Text("speech model")
+                    }
                 }
                 .font(.body)
                 .foregroundStyle(HexTheme.textMuted)

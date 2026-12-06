@@ -5,7 +5,7 @@
 use rune::{El, Spring, Transition, icon, row, text};
 
 use super::super::controls::{DESCRIPTION, Paint};
-use crate::desktop::i18n::tr;
+use crate::desktop::i18n::tr_ko;
 
 const H: f32 = 28.0;
 const NAME: &str = "MacBook Pro Microphone";
@@ -27,7 +27,7 @@ pub(crate) fn mic_capsule(p: Paint, peak: Option<f32>) -> El {
     let mut cap = row()
         .key("mic-capsule")
         .role("button")
-        .label(format!("{}, {NAME}", tr("Microphone")))
+        .label(format!("{}, {NAME}", tr_ko("Microphone")))
         .focusable(true)
         .focus_ring(1.5, 1.0, c.border_focus)
         .h(H)
