@@ -636,7 +636,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 음성 모델을 다운로드하지 못했습니다. 연결 상태를 확인하세요."
+            "value" : "%@ 음성 인식 모델을 다운로드하지 못했습니다. 연결 상태를 확인하세요."
           }
         },
         "zh-Hans" : {
@@ -1095,7 +1095,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“cry”를 입력할 때 😭 추천"
+            "value" : "“cry”를 입력할 때 😭 이모지를 추천합니다"
           }
         },
         "zh-Hans" : {
@@ -4996,7 +4996,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hex 키에서 받아쓰기 언어를 바꿀 수 있습니다"
+            "value" : "Hex 키에서 받아쓰기 언어를 바꿀 수 있습니다."
           }
         },
         "zh-Hans" : {
@@ -5447,7 +5447,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "키보드 대기"
+            "value" : "키보드 미리 준비하기"
           }
         },
         "zh-Hans" : {
@@ -7392,7 +7392,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다른 키보드 언어의 Apple 음성 모델을 다운로드했다면 그 언어로도 받아쓴 뒤, 문구마다 더 잘 맞는 결과를 유지합니다."
+            "value" : "다른 키보드 언어의 Apple 음성 인식 모델을 다운로드했다면 그 언어로도 받아쓴 뒤, 문구마다 더 잘 맞는 결과를 유지합니다."
           }
         },
         "zh-Hans" : {
@@ -7700,7 +7700,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "키보드 목록을 표시합니다. Apple 키보드를 선택하면 iOS가 메시지와 메일의 코드를 제안합니다"
+            "value" : "키보드 목록을 표시합니다. Apple 키보드를 선택하면 iOS가 메시지와 Mail에서 받은 코드를 제안합니다"
           }
         },
         "zh-Hans" : {
@@ -9476,7 +9476,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "듣는 단어는 최대 8개까지입니다."
+            "value" : "듣는 단어는 한 항목에 최대 8단어까지입니다."
           }
         },
         "zh-Hans" : {
