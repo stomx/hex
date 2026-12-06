@@ -36,16 +36,23 @@ enum HexTheme {
     }
 
     /// The warm microphone's time left: "1:29" under a minute and a half, then "2m", "15m",
-    /// "1h", "1h 30m" (English; "15분" and "1시간 30분" in Korean), in the language Hex's
-    /// own words are in.
+    /// "1h", "1h 30m". Korean writes it in the system's duration style ("15분", "1시간 30분");
+    /// every other language keeps these abbreviations, as before Korean.
     static func formatRemaining(_ seconds: TimeInterval, locale: Locale) -> String {
         let clamped = max(0, Int(ceil(seconds)))
+        let korean = locale.language.languageCode?.identifier == "ko"
         if clamped >= 3600 {
             let mins = (clamped % 3600) / 60
-            return narrowDuration(clamped / 3600 * 3600 + mins * 60, units: [.hours, .minutes], locale: locale)
+            if korean {
+                return narrowDuration(clamped / 3600 * 3600 + mins * 60, units: [.hours, .minutes], locale: locale)
+            }
+            return mins == 0 ? "\(clamped / 3600)h" : "\(clamped / 3600)h \(mins)m"
         }
         if clamped >= 90 {
-            return narrowDuration((clamped + 59) / 60 * 60, units: [.minutes], locale: locale)
+            if korean {
+                return narrowDuration((clamped + 59) / 60 * 60, units: [.minutes], locale: locale)
+            }
+            return "\((clamped + 59) / 60)m"
         }
         return formatClock(TimeInterval(clamped))
     }

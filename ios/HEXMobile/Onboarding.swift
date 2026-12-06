@@ -552,7 +552,7 @@ private struct OnboardingPermissionsPage: View {
             .onboardingStagger(2)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Keyboards  ›  Hex Keyboard and Allow Full Access")
+                Text("Keyboards  ›  Hex Keyboard  ›  Allow Full Access")
                 Button {
                     withAnimation(HexMotion.reducedFade) { showsKeyboardFallback.toggle() }
                 } label: {

@@ -23,7 +23,16 @@ final class HexThemeTests: XCTestCase {
         XCTAssertEqual(HexTheme.formatRemaining(3_600 + 59, locale: english), "1h")
     }
 
-    func testRemainingTimeFollowsTheInterfaceLanguage() {
+    func testRemainingTimeStaysEnglishInEveryLanguageButKorean() {
+        for identifier in ["zh-Hans", "de", "ja", "tr"] {
+            let locale = Locale(identifier: identifier)
+            XCTAssertEqual(HexTheme.formatRemaining(900, locale: locale), "15m", identifier)
+            XCTAssertEqual(HexTheme.formatRemaining(5_400, locale: locale), "1h 30m", identifier)
+            XCTAssertEqual(HexTheme.formatRemaining(3_600, locale: locale), "1h", identifier)
+        }
+    }
+
+    func testRemainingTimeFollowsTheKoreanInterface() {
         XCTAssertEqual(HexTheme.formatRemaining(900, locale: korean), "15분")
         XCTAssertEqual(HexTheme.formatRemaining(3_600, locale: korean), "1시간")
         XCTAssertEqual(HexTheme.formatRemaining(5_400, locale: korean), "1시간 30분")
