@@ -559,7 +559,7 @@ final class KeyboardLocalDictation {
         let appAllowed = KeyboardBridge().appMicrophoneAllowed
         guard Self.microphoneAllowed else {
             log.write("start(web\(armed ? ", touch-down" : "")): mic=\(Self.describe(AVAudioApplication.shared.recordPermission)) app=no")
-            fail(String(localized: "Allow the microphone in Hex first"), detail: "microphone not allowed")
+            fail(String(localized: "Allow the microphone in Hex first"), detail: "Allow the microphone in Hex first")
             return nil
         }
         let jobID = UUID().uuidString

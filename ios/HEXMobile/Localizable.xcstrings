@@ -2937,18 +2937,18 @@
         }
       }
     },
-    "Keyboards  ›  Hex Keyboard and Allow Full Access" : {
+    "Keyboards  ›  Hex Keyboard  ›  Allow Full Access" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "키보드  ›  Hex Keyboard 및 전체 접근 허용"
+            "value" : "키보드  ›  Hex Keyboard  ›  전체 접근 허용"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "键盘  ›  Hex Keyboard 和允许完全访问"
+            "value" : "键盘  ›  Hex Keyboard  ›  允许完全访问"
           }
         }
       }
