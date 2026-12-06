@@ -1,5 +1,6 @@
 package ly.anoma.hex
 
+import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.fonts.FontFamily as NativeFontFamily
 import android.graphics.fonts.Font as NativeFont
@@ -21,11 +22,15 @@ internal val inter = FontFamily(*listOf(400, 500, 600, 700).map { w ->
         variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 }.toTypedArray())
 
-// Languages that put spaces between words (Korean) would otherwise wrap between syllables, as the default breaker allows;
-// Phrase keeps a word whole and leaves Latin text breaking as before. Android 13 and later; earlier releases ignore it.
+// Korean puts spaces between words but would otherwise wrap between syllables, as the default breaker allows;
+// Phrase keeps a word whole. Android 13 and later; earlier releases ignore it. Only Korean gets it ([isKorean]):
+// every other language wraps as it did before Korean.
 internal val phraseBreaks = LineBreak(LineBreak.Strategy.Simple, LineBreak.Strictness.Normal, LineBreak.WordBreak.Phrase)
 
-private fun TextStyle.inInter() = copy(fontFamily = inter, fontFeatureSettings = "tnum", lineBreak = phraseBreaks)
+/** Whether the app's language is Korean, the one language that wraps at [phraseBreaks] and gets [scaledLines]. */
+internal fun Configuration.isKorean() = locales[0].language == "ko"
+
+private fun TextStyle.inInter() = copy(fontFamily = inter, fontFeatureSettings = "tnum")
 internal val hexTypography = Typography().run {
     copy(
         displayLarge = displayLarge.inInter(),
@@ -46,6 +51,27 @@ internal val hexTypography = Typography().run {
     )
 }
 
+/** [hexTypography] for Korean: the same styles, wrapping at [phraseBreaks]. */
+internal val hexTypographyKorean = hexTypography.run {
+    copy(
+        displayLarge = displayLarge.copy(lineBreak = phraseBreaks),
+        displayMedium = displayMedium.copy(lineBreak = phraseBreaks),
+        displaySmall = displaySmall.copy(lineBreak = phraseBreaks),
+        headlineLarge = headlineLarge.copy(lineBreak = phraseBreaks),
+        headlineMedium = headlineMedium.copy(lineBreak = phraseBreaks),
+        headlineSmall = headlineSmall.copy(lineBreak = phraseBreaks),
+        titleLarge = titleLarge.copy(lineBreak = phraseBreaks),
+        titleMedium = titleMedium.copy(lineBreak = phraseBreaks),
+        titleSmall = titleSmall.copy(lineBreak = phraseBreaks),
+        bodyLarge = bodyLarge.copy(lineBreak = phraseBreaks),
+        bodyMedium = bodyMedium.copy(lineBreak = phraseBreaks),
+        bodySmall = bodySmall.copy(lineBreak = phraseBreaks),
+        labelLarge = labelLarge.copy(lineBreak = phraseBreaks),
+        labelMedium = labelMedium.copy(lineBreak = phraseBreaks),
+        labelSmall = labelSmall.copy(lineBreak = phraseBreaks),
+    )
+}
+
 // Android supplies missing script/emoji glyphs; all Hex-owned Latin labels use the same resource.
 // One typeface per weight: fontVariationSettings on each label made a new native typeface every time the keys
 // were drawn, and the keyboard's native memory grew with each field it opened in.
@@ -57,6 +83,9 @@ internal fun TextView.useInter(weight: Int) {
         Typeface.CustomFallbackBuilder(NativeFontFamily.Builder(font).build()).setSystemFallback("sans-serif").build()
     }
     fontFeatureSettings = "tnum"
-    // As hexTypography does for Compose text: a spaced script (Korean) wraps at its spaces, and Latin text wraps as before.
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) lineBreakWordStyle = LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE
+    // As hexTypographyKorean does for Compose text: Korean wraps at its spaces, and every other language wraps as before.
+    // The text locale is the one the breaker follows, so the style goes only where it can take effect.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && textLocale.language == "ko") {
+        lineBreakWordStyle = LineBreakConfig.LINE_BREAK_WORD_STYLE_PHRASE
+    }
 }
