@@ -58,7 +58,7 @@
     <string name="keyboard_tab">Tab</string>
     <string name="keyboard_at">골뱅이</string>
     <string name="keyboard_slash">슬래시</string>
-    <string name="keyboard_correction">수정 %1$s</string>
+    <string name="keyboard_correction">교정 %1$s</string>
     <string name="keyboard_return">엔터</string>
     <string name="keyboard_more_symbols">기호 더 보기</string>
     <string name="keyboard_pad">숫자 패드</string>
