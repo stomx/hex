@@ -411,7 +411,8 @@ fn chip_frame(p: Paint, selected: bool) -> El {
 }
 
 /// One lab as a card: tile, name and tags on one line, up to two lines of
-/// description, its switch, and while on any settings of its own. A note
+/// description (four in Korean, whose descriptions run longer at the same
+/// width), its switch, and while on any settings of its own. A note
 /// under the description may run to three lines, so a caveat such as where
 /// the text goes is never cut short. `featured` cards sit under New in Labs,
 /// so they carry no New tag.
@@ -456,7 +457,7 @@ fn card(ui: &Ui, p: Paint, entry: &Row, new: bool, featured: bool, layer: &mut V
                 .key("description")
                 .font(DESCRIPTION)
                 .color(p.muted())
-                .max_lines(2),
+                .max_lines(description_lines()),
         );
     if let Some(note) = &entry.note {
         copy = copy.child(
@@ -495,6 +496,15 @@ fn card(ui: &Ui, p: Paint, entry: &Row, new: bool, featured: bool, layer: &mut V
                 c.border_weak
             },
         )
+}
+
+/// How many lines a card's description may take.
+fn description_lines() -> usize {
+    if crate::desktop::i18n::is_korean() {
+        4
+    } else {
+        2
+    }
 }
 
 /// Whether a Labs link just named this lab.
