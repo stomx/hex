@@ -95,5 +95,5 @@ Jay:    저는 그만둘게요. 이제 대표님 자리입니다
 pill    내가 발표 중
 rename  대표님 만세
 effect  fireworks
-score   {hex}, 오타 없이, 회사 하나.
+score   {hex}, 오타 없음, 회사 하나.
 typed   타이핑 {secs}, {typos}, 실금 1회, 직장 하나.

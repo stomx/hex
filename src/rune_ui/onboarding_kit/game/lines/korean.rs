@@ -61,7 +61,11 @@ pub(super) const THEMES: [Theme; 9] = [
             0.65,
         ),
         line(
-            messages("goose", "옆집 민수", "아 맞다. 거위가 또 지붕에 올라갔어요"),
+            messages(
+                "goose",
+                "옆집 민수",
+                "알겠어요. 거위가 또 지붕에 올라갔어요",
+            ),
             &Take {
                 updates: &[
                     (0.3, "거위한테"),
@@ -135,7 +139,7 @@ pub(super) const THEMES: [Theme; 9] = [
         line(
             Notice {
                 place: Some("가족 단톡방"),
-                ..messages("heirloom", "엄마", "아빠가 그거 이제 가보라고 하시네")
+                ..messages("heirloom", "엄마", "아빠가 그거 이제 우리 집 가보래")
             },
             &Take {
                 updates: &[(0.3, "그냥"), (0.5, "그냥 뚜껑이에요.")],
@@ -193,10 +197,10 @@ pub(super) const THEMES: [Theme; 9] = [
             messages(
                 "boiler",
                 "김 사장님 · 집주인",
-                "좋은 소식, 사촌이 이제 댁 보일러에 살아요",
+                "좋은 소식, 사촌이 이제 그 집 보일러에 살아요",
             ),
             &Take {
-                updates: &[(0.3, "사촌분,"), (0.55, "사촌분, 집들이 축하해요.")],
+                updates: &[(0.3, "사촌분,"), (0.55, "사촌분, 입주 축하해요.")],
                 release: 0.85,
             },
             0.9,
@@ -223,7 +227,10 @@ pub(super) const THEMES: [Theme; 9] = [
                 "저희 엄마도 오세요. 인상 좀 보시겠대요",
             ),
             &Take {
-                updates: &[(0.3, "저 괜찮은"), (0.6, "저 괜찮은 사람이라고 전해요.")],
+                updates: &[
+                    (0.3, "저 괜찮은"),
+                    (0.6, "저 괜찮은 사람이라고 전해 주세요."),
+                ],
                 release: 0.85,
             },
             0.65,
@@ -304,7 +311,7 @@ pub(super) const THEMES: [Theme; 9] = [
             messages(
                 "thermostat",
                 "라일리 · 펫시터",
-                "보일러 조절기를 찾았어요. 지금 32도예요",
+                "고양이가 보일러 조절기를 찾았어요. 지금 32도예요",
             ),
             &Take {
                 updates: &[(0.3, "추위를"), (0.5, "추위를 많이 타요.")],
@@ -380,7 +387,7 @@ pub(super) const THEMES: [Theme; 9] = [
                 "adam",
                 "Adam",
                 "#hex",
-                "hex가 내 스탠드업을 피그마에 입력해 놨어요",
+                "Hex가 내 스탠드업 내용을 피그마에 입력해 놨어요",
             ),
             &Take {
                 updates: &[(0.3, "피그마가"), (0.55, "피그마가 그럴 만했네요.")],

@@ -41,5 +41,5 @@ end     removed
 with
 hex     네, 준비 끝났습니다. 테스트도 다 마쳤으니 진행하세요.
 Jay:    완벽합니다. 다들 박수를 치고 있어요
-score   {hex}, 오타 없이
+score   {hex}, 오타 없음
 typed   타이핑 {secs}, {typos}, 직장 하나.

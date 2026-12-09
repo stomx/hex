@@ -56,5 +56,5 @@ pill    내가 발표 중
 rename  마쳤지, 망친 게 아님
 effect  confetti
 effect  fireworks
-score   {hex}, 오타 없이, 회사 하나.
+score   {hex}, 오타 없음, 회사 하나.
 typed   타이핑 {secs}, {typos}, 직장 하나.
