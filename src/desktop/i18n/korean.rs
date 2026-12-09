@@ -253,7 +253,7 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Dictations per day: {today} today, {busiest} on the busiest day", "일별 받아쓰기: 오늘 {today}회, 가장 많은 날 {busiest}회"),
     ("median {median} s · slowest {slowest} s", "중앙값 {median}초 · 최대 {slowest}초"),
     ("Time saved", "절약한 시간"),
-    ("Busiest hour", "가장 많이 쓴 시간대"),
+    ("Busiest hour", "주 사용 시간대"),
     ("Typing speed", "타이핑 속도"),
     ("{} wpm", "{} wpm"),
     ("Past year", "지난 1년"),
