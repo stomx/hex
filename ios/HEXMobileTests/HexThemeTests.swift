@@ -48,4 +48,17 @@ final class HexThemeTests: XCTestCase {
         XCTAssertTrue(korean.isKorean)
         XCTAssertFalse(Locale(identifier: "zh-Hans").isKorean)
     }
+
+    func testKoreanWrapsOnlyBetweenWordsAndOnlyInKorean() {
+        XCTAssertEqual(KeepAllText.words(of: "14일 동안 보관하며 Hex가 씁니다", locale: korean),
+                       ["14일", "동안", "보관하며", "Hex가", "씁니다"])
+        // A no-break space keeps its words together.
+        XCTAssertEqual(KeepAllText.words(of: "총\u{00A0}640 ms 남음", locale: korean), ["총\u{00A0}640", "ms", "남음"])
+        // Text without Hangul, or with a line break of its own, wraps as one `Text`.
+        XCTAssertNil(KeepAllText.words(of: "Keeps 14 days", locale: korean))
+        XCTAssertNil(KeepAllText.words(of: "첫 줄\n둘째 줄", locale: korean))
+        for identifier in ["en", "zh-Hans", "de", "ja", "tr"] {
+            XCTAssertNil(KeepAllText.words(of: "보관하며 Keeps", locale: Locale(identifier: identifier)), identifier)
+        }
+    }
 }

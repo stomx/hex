@@ -140,7 +140,7 @@ struct SettingsRowLabel: View {
                 .foregroundStyle(HexTheme.textBase)
                 .settingsRowTitle()
             if let detail {
-                Text(detail)
+                KeepAllText(detail)
                     .font(.footnote)
                     .foregroundStyle(HexTheme.textMuted)
                     .settingsRowDetail()
