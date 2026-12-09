@@ -9,8 +9,8 @@ use super::facts::{
 };
 use super::{self as picker, View};
 use crate::desktop::i18n::{tr, tr_fill};
-use crate::rune_ui::Ui;
 use crate::rune_ui::controls::Paint;
+use crate::rune_ui::{Ui, hangul};
 use crate::transcription::models::{Recommendation, TranscriptionModelId};
 
 pub(super) const WIDTH: f32 = 800.0;
@@ -210,6 +210,7 @@ pub(super) fn body(ui: &Ui, p: Paint, entries: &[Entry], language: &str) -> El {
             Some((label, _)) => label,
             None => "",
         };
+        let blurb = facts::blurb(&entry.def);
         let head = col()
             .key("head")
             .h(HEAD)
@@ -229,7 +230,8 @@ pub(super) fn body(ui: &Ui, p: Paint, entries: &[Entry], language: &str) -> El {
                     .color(p.text()),
             )
             .child(
-                text(facts::blurb(&entry.def))
+                text(blurb)
+                    .no_wrap_ranges(hangul::words(blurb))
                     .key("blurb")
                     .font(p.k.ty.caption())
                     .color(p.muted())

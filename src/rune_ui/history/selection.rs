@@ -3,9 +3,9 @@
 
 use rune::{Drag, El, Phase, Tx, col, row, text};
 
-use super::super::Ui;
 use super::super::controls::{ButtonKind, DESCRIPTION, Paint, button};
 use super::super::list_detail as ld;
+use super::super::{Ui, hangul};
 use super::HistoryPane;
 use crate::desktop::i18n::{tr, tr_fill};
 
@@ -396,6 +396,9 @@ pub(super) fn card(ui: &Ui, p: Paint) -> El {
             |ui: &mut Ui, _| ui.history.selection.delete_armed = true,
         ))
     };
+    let hint = tr(
+        "Copy puts the selected dictations on the clipboard, oldest first, with a blank line between each",
+    );
     col()
         .key("history-selection")
         .grow(1.0)
@@ -412,7 +415,8 @@ pub(super) fn card(ui: &Ui, p: Paint) -> El {
                 .key("selection-body")
                 .gap(20.0)
                 .child(
-                    text(tr("Copy puts the selected dictations on the clipboard, oldest first, with a blank line between each"))
+                    text(hint)
+                        .no_wrap_ranges(hangul::words(hint))
                         .key("hint")
                         .font(DESCRIPTION)
                         .color(p.muted())

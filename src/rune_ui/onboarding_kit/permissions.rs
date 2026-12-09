@@ -450,15 +450,17 @@ fn paste_page(p: Paint, paste: PasteAccess, motion: Motion) -> El {
                         .font(title_font(p))
                         .color(p.text()),
                 )
-                .child(
-                    text(tr("Hex needs this to type your words into your apps. Your desktop asks once, and may call it remote desktop."))
+                .child({
+                    let lead = tr("Hex needs this to type your words into your apps. Your desktop asks once, and may call it remote desktop.");
+                    text(lead)
+                        .no_wrap_ranges(hangul::words(lead))
                         .key("lead")
                         .font(LEAD)
                         .color(p.muted())
                         .align(rune::Align::Center)
                         .wrap()
-                        .w(COL_W),
-                ),
+                        .w(COL_W)
+                }),
         ))
         .child(motion.staggered(k.elevate(card, &k.elevation.raised), 1.0, 8.0))
         .child(row().key("action").h(ACTION_H).center().child(action))

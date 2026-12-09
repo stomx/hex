@@ -7,9 +7,9 @@
 
 use rune::{Drag, El, Icon, Phase, Tx, col, row, text};
 
-use super::super::Ui;
 use super::super::controls::{ButtonKind, DESCRIPTION, Paint, button};
 use super::super::list_detail as ld;
+use super::super::{Ui, hangul};
 use super::{Meeting, Turn, ask};
 use crate::desktop::i18n::{tr, tr_fill};
 use crate::meeting::TranscriptEntryKey;
@@ -204,13 +204,15 @@ pub(super) fn bar(ui: &Ui, p: Paint, meeting: &Meeting) -> El {
         )
         .children(
             (meeting.summary.is_some() || !meeting.chapters.is_empty()).then(|| {
-                text(tr(
+                let hint = tr(
                     "Its summary and chapters will be removed. Summarize again for a fresh one.",
-                ))
-                .key("hint")
-                .font(DESCRIPTION)
-                .color(p.muted())
-                .wrap()
+                );
+                text(hint)
+                    .no_wrap_ranges(hangul::words(hint))
+                    .key("hint")
+                    .font(DESCRIPTION)
+                    .color(p.muted())
+                    .wrap()
             }),
         )
         .children((selection.len() == 0).then(|| {

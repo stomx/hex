@@ -18,7 +18,7 @@ use super::controls::{
     key_tray, keycap, modal_panel, modal_scroll_body, modal_sheet,
 };
 use super::shortcut_mode::{Trigger, pick};
-use super::{Modal, Ui};
+use super::{Modal, Ui, hangul};
 use crate::desktop::i18n::tr;
 
 const OPTION_PY: f32 = 12.0;
@@ -284,6 +284,7 @@ fn option(ui: &Ui, p: Paint, trigger: Trigger, selected: bool, visual: El) -> El
     let caption = unavailable
         .clone()
         .unwrap_or_else(|| trigger.caption().to_string());
+    let caption_words = hangul::words(&caption);
     let mut option = row()
         .key(trigger.key())
         .role("radio")
@@ -318,6 +319,7 @@ fn option(ui: &Ui, p: Paint, trigger: Trigger, selected: bool, visual: El) -> El
                 ))
                 .child(
                     text(caption)
+                        .no_wrap_ranges(caption_words)
                         .key("caption")
                         .font(p.description())
                         .color(p.muted())

@@ -7,8 +7,8 @@
 use rune::{Align, El, Icon, col, el, icon, row, text};
 use rune_kit::ScrollBar;
 
-use super::Ui;
 use super::controls::{DESCRIPTION, METRICS, Paint};
+use super::{Ui, hangul};
 
 /// How far boxes (fields, row fills, the card) hang past the gutter, so the
 /// text inside them lands on the title's edge.
@@ -548,6 +548,7 @@ pub(super) fn empty_state(
         )
         .children(hint.map(|hint| {
             text(hint)
+                .no_wrap_ranges(hangul::words(hint))
                 .key("hint")
                 .font(DESCRIPTION)
                 .color(p.muted())
@@ -561,6 +562,7 @@ pub(super) fn empty_state(
 pub(super) fn facts(p: Paint, facts: Vec<(&str, String)>) -> El {
     let mut list = col().key("facts");
     for (index, (label, value)) in facts.into_iter().enumerate() {
+        let words = hangul::words(&value);
         if index > 0 {
             list = list.child(
                 el().key(format!("sep{index}"))
@@ -583,6 +585,7 @@ pub(super) fn facts(p: Paint, facts: Vec<(&str, String)>) -> El {
                 )
                 .child(
                     text(value)
+                        .no_wrap_ranges(words)
                         .key("value")
                         .font(DESCRIPTION)
                         .color(p.text())
