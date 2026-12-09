@@ -52,5 +52,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Keep AirPods in stereo", "AirPods 스테레오 유지"),
-    ("Keep supported AirPods in 48 kHz stereo with faster mic startup while dictating", "받아쓰기 중에도 AirPods을 48 kHz 스테레오로 유지해 마이크가 빨리 켜집니다"),
+    ("Keep supported AirPods in 48 kHz stereo with faster mic startup while dictating", "받아쓸 때도 지원되는 AirPods의 48 kHz 스테레오를 유지해 마이크가 빨리 켜집니다"),
 ];

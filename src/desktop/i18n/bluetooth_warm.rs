@@ -67,5 +67,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Keep Bluetooth microphone warm", "Bluetooth 마이크 대기 상태 유지"),
-    ("Keep a Bluetooth headset's microphone open between dictations so recording starts right away. Headset audio stays in call quality while it's open.", "헤드셋 마이크를 열어 두어 바로 녹음합니다. 그동안 통화 음질로 유지됩니다"),
+    ("Keep a Bluetooth headset's microphone open between dictations so recording starts right away. Headset audio stays in call quality while it's open.", "받아쓰기 사이에도 Bluetooth 마이크를 열어 두어 바로 녹음합니다(통화 음질 유지)"),
 ];
