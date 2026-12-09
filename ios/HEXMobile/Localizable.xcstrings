@@ -197,7 +197,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정에서 %@ 다시 다운로드"
+            "value" : "설정에서 다시 다운로드하세요: %@"
           }
         },
         "zh-Hans" : {
@@ -229,7 +229,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정에서 %@ 다운로드"
+            "value" : "설정에서 다운로드하세요: %@"
           }
         },
         "zh-Hans" : {
@@ -4964,7 +4964,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "홈 막대를 쓸어 돌아가기"
+            "value" : "홈 막대를 쓸어넘겨 돌아가기"
           }
         },
         "zh-Hans" : {
@@ -8340,7 +8340,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "받아쓰려면 Hex에서 %@ 다운로드"
+            "value" : "받아쓰려면 Hex에서 다운로드하세요: %@"
           }
         },
         "zh-Hans" : {
