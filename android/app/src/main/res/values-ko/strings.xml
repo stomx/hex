@@ -124,22 +124,22 @@
     <string name="settings_privacy_line">음성과 입력 내용은 이 휴대전화 밖으로 나가지 않습니다</string>
     <!-- Hex Preview has its own copy, with its update check (src/preview/res/values-ko): edit both. -->
     <string name="settings_privacy_detail">Hex는 이 휴대전화에서 음성을 텍스트로 변환하며, 음성이나 Hex 키보드로 입력한 내용을 업로드하지 않습니다. 키 입력이나 받아쓴 내용을 저장하지 않습니다.</string>
-    <string name="settings_privacy_labs">일부 Labs 기능은 켠 경우에만 이 휴대전화에 일부 데이터를 보관하며, 절대 전송하지 않습니다:</string>
+    <string name="settings_privacy_labs">일부 Labs 기능은 켠 경우에만 아래 데이터를 이 휴대전화에 보관하며, 절대 전송하지 않습니다:</string>
     <string name="settings_privacy_lab_fixes">받아쓰기 후 고친 단어 쌍입니다. Labs의 “Hex가 학습한 내용 삭제”를 사용하면 지워집니다.</string>
     <string name="settings_privacy_lab_touch">각 키를 탭하는 위치의 평균값입니다. Labs의 “Hex가 학습한 내용 삭제”를 사용하면 지워집니다.</string>
     <string name="settings_privacy_lab_fast_taps">빠르게 탭할 때 입력 오차를 얼마나 넓게 허용할지 정하는 숫자 하나이며, 되돌린 자동 수정과 직접 고른 수정 내용을 바탕으로 조정됩니다. 끄거나 Labs의 “Hex가 학습한 내용 삭제”를 사용하면 초기화됩니다.</string>
-    <string name="settings_privacy_lab_model">최근 받아쓰기의 말한 시간 대비 텍스트 변환에 걸린 시간과 몇 가지 횟수만 저장하며, 단어나 오디오는 저장하지 않습니다. 끄면 삭제됩니다.</string>
+    <string name="settings_privacy_lab_model">최근 받아쓰기에서 말한 시간 대비 텍스트 변환에 걸린 시간과 몇 가지 횟수만 저장하며, 단어나 오디오는 저장하지 않습니다. 끄면 삭제됩니다.</string>
     <string name="settings_privacy_lab_clipboard">복사한 내용을 읽어 최근 텍스트 20개를 각각 1시간 동안 보관하며(고정한 경우 제외), 앱이 민감한 정보로 표시한 텍스트와 비밀번호 입력란이 열려 있을 때 복사한 내용은 건너뜁니다. 끄면 삭제됩니다.</string>
     <string name="settings_privacy_lab_words">사용자가 가져오기로 선택한 파일의 단어입니다. 끄면 추천이 중단되며, “가져온 단어 제거”를 사용하면 삭제됩니다.</string>
-    <string name="settings_privacy_lab_learned">입력한 그대로 유지한 단어가 Android 개인 사전에 추가되며, 다른 키보드도 이를 읽을 수 있습니다. 개인 사전에서 직접 제거하거나, Hex가 단어를 추가할 때 표시하는 줄을 탭하여 제거하세요. Hex를 삭제해도 남아 있습니다.</string>
-    <string name="settings_privacy_feedback">피드백은 “피드백 보내기”에서 “전송”을 탭할 때만 휴대전화 밖으로 나갑니다. 그때 메시지, 남겨 둔 사진, 입력한 경우 이메일, Hex와 이 휴대전화에 대한 정보가 Anomaly의 피드백 수신함(Bellhop)으로 전송됩니다. 받아쓰기, 녹음, 단어 목록, 교정 내용은 절대 포함되지 않습니다.</string>
+    <string name="settings_privacy_lab_learned">입력한 그대로 유지한 단어가 Android 개인 사전에 추가되며, 다른 키보드도 이를 읽을 수 있습니다. 개인 사전에서 직접 제거하거나, Hex가 단어를 추가할 때 표시하는 안내를 탭하여 제거하세요. Hex를 삭제해도 남아 있습니다.</string>
+    <string name="settings_privacy_feedback">피드백은 “피드백 보내기”에서 “전송”을 탭할 때만 휴대전화 밖으로 나갑니다. 이때 메시지, 남겨 둔 사진, 이메일 주소(입력한 경우), Hex와 이 휴대전화 정보가 Anomaly의 피드백 수신함(Bellhop)으로 전송됩니다. 받아쓰기, 녹음, 단어 목록, 교정 내용은 절대 포함되지 않습니다.</string>
     <string name="settings_privacy_updates"></string>
     <string name="settings_privacy_policy">개인정보 처리방침</string>
     <string name="settings_licences">오픈소스 라이선스</string>
     <string name="settings_labs">Labs</string>
     <string name="labs_dictation">받아쓰기</string>
     <string name="fast_english">더 빠른 영어 받아쓰기</string>
-    <string name="fast_english_detail">%1$d MB를 한 번 다운로드하면 몇 배 더 빨라집니다. 다른 언어는 달라지지 않습니다.</string>
+    <string name="fast_english_detail">%1$d MB를 한 번 다운로드하면 몇 배 더 빨라집니다. 다른 언어에는 영향이 없습니다.</string>
     <string name="fast_english_download">%1$d MB 다운로드</string>
     <string name="fast_english_loading">%1$d MB 다운로드 중 · %2$d%%</string>
     <string name="fast_english_ready">준비됨 · %1$d MB</string>
@@ -158,7 +158,7 @@
     <string name="listen_for_language">자동 모드에서 언어 감지</string>
     <string name="listen_for_language_detail">키보드와 휴대전화의 언어 중에서 사용자가 말하는 언어로 받아쓰기합니다.</string>
     <string name="learn_fixes">내 수정에서 학습</string>
-    <string name="learn_fixes_detail">받아쓰기 직후 고친 단어에서 학습합니다. 이 휴대전화에만 저장되며, 단어 쌍, 횟수, 각 수정을 마지막으로 한 시점만 보관됩니다.</string>
+    <string name="learn_fixes_detail">받아쓰기 직후 단어를 고치면 Hex가 학습합니다. 수정 전후 단어, 수정 횟수, 마지막 수정 시점만 이 휴대전화에 저장합니다.</string>
     <string name="learn_fixes_count">%1$d번 수정함</string>
     <string name="learn_fixes_empty">아직 학습한 내용이 없습니다. 같은 단어를 두 번 고치면 Hex가 기억합니다.</string>
     <string name="learn_fixes_delete">Hex가 학습한 내용 삭제</string>
@@ -186,7 +186,7 @@
     <string name="smart_quotes">스마트 따옴표</string>
     <string name="smart_quotes_detail">\' 및 \" 대신 ’ ‘ “ ”를 입력합니다</string>
     <string name="swipe_delete_letters">스와이프한 단어를 글자 단위로 삭제</string>
-    <string name="swipe_delete_letters_detail">스와이프 직후 삭제를 누르면 단어가 아니라 글자 하나가 지워집니다</string>
+    <string name="swipe_delete_letters_detail">스와이프 직후 삭제 키를 누르면 단어가 아니라 글자 하나가 지워집니다</string>
     <string name="space_hold_cursor">스페이스바를 길게 눌러 커서 이동</string>
     <string name="space_hold_cursor_detail">스페이스바를 길게 누른 상태에서 밀면 커서가 이동합니다. 언어는 Hex 메뉴에서 변경하세요</string>
     <string name="hold_delay">길게 누르기 지연 시간</string>
@@ -212,13 +212,13 @@
         <item quantity="other">%s개는 이미 있었습니다.</item>
     </plurals>
     <plurals name="imported_words_full">
-        <item quantity="other">%s개 제외됨: 목록이 가득 찼습니다.</item>
+        <item quantity="other">%s개는 목록이 가득 차 제외되었습니다.</item>
     </plurals>
     <plurals name="imported_words_kept">
         <item quantity="other">단어 %s개 가져옴</item>
     </plurals>
     <string name="delete_words">길게 누르면 단어 삭제</string>
-    <string name="delete_words_detail">삭제를 길게 누르면 단어 전체가 지워지며, 오래 누를수록 빨라집니다</string>
+    <string name="delete_words_detail">삭제 키를 길게 누르면 단어 전체가 지워지며, 오래 누를수록 빨라집니다</string>
     <string name="delete_words_delay">초기 지연</string>
     <string name="delete_words_delay_ms">%1$d ms</string>
     <string name="delete_words_speedup">가속</string>
@@ -226,7 +226,7 @@
     <string name="marks_take_fix_space">자동 수정 후 문장 부호</string>
     <string name="marks_take_fix_space_detail">자동 수정 직후의 마침표나 쉼표는 단어에 붙습니다</string>
     <string name="marks_keep_space">문장 부호 뒤 공백</string>
-    <string name="marks_keep_space_detail">추천 단어를 고른 직후의 쉼표나 마침표는 단어에 붙고 한 칸 띄웁니다</string>
+    <string name="marks_keep_space_detail">추천 단어를 고른 직후 입력한 쉼표나 마침표는 단어에 붙이고 뒤에 한 칸을 띄웁니다</string>
     <string name="hold_click">길게 눌러 열릴 때 클릭 진동</string>
     <string name="hold_click_detail">햅틱이 켜져 있으면 길게 누른 키의 기호나 악센트가 나타날 때 클릭 진동이 느껴집니다</string>
     <string name="slide_ticks">밀 때 틱 진동</string>
@@ -234,7 +234,7 @@
     <string name="closing_quote_takes_space">닫는 따옴표를 앞 단어에 붙임</string>
     <string name="closing_quote_takes_space_detail">따옴표가 열려 있을 때 입력한 닫는 따옴표는 앞 단어에 붙습니다</string>
     <string name="swiftkey_layout">SwiftKey 레이아웃</string>
-    <string name="swiftkey_layout_detail">SwiftKey의 길게 누르기 기호, 하단 줄, 기호 페이지. 쉼표를 길게 눌러 말하기</string>
+    <string name="swiftkey_layout_detail">SwiftKey의 길게 눌러 입력하는 기호, 하단 줄, 기호 페이지를 사용합니다. 쉼표를 길게 눌러 말하세요</string>
     <string name="compact_german">간소화된 독일어 레이아웃</string>
     <string name="compact_german_detail">ü, ö, ä 키가 없는 독일어 QWERTZ이며, a, o, u를 길게 눌러 입력합니다</string>
     <string name="learn_words">새 단어 학습</string>
@@ -256,23 +256,23 @@
     <string name="clipboard_history_detail">복사한 내용을 읽어 최근 텍스트 20개를 이 휴대전화에 각각 1시간 동안 보관합니다(고정한 경우 제외). 앱이 민감한 정보로 표시한 텍스트는 건너뜁니다. 끄면 삭제됩니다.</string>
     <string name="offer_copied">방금 복사한 내용 제안</string>
     <string name="offer_copied_detail">클립보드 기록과 키보드 도구가 켜져 있으면 최근 2분 이내에 복사한 텍스트가 빈 입력란의 추천 표시줄에 한 번 표시됩니다. 탭하면 입력되고, ✕를 탭하면 숨겨집니다.</string>
-    <string name="password_manager_suggestions">비밀번호 관리자 추천</string>
+    <string name="password_manager_suggestions">비밀번호 관리자의 추천 항목</string>
     <string name="password_manager_suggestions_detail">자동 완성 서비스의 로그인 정보, 코드, 카드를 추천 표시줄에 표시합니다</string>
     <string name="voice_only_mode">음성 전용 모드</string>
-    <string name="voice_only_detail">다른 키보드에서 받아쓰기만 하려고 Hex로 전환했다가 다시 돌아갈 수 있게 합니다</string>
+    <string name="voice_only_detail">다른 키보드에서 받아쓰기만 하려고 Hex로 전환할 수 있으며, 끝나면 이전 키보드로 자동으로 돌아갑니다</string>
     <string name="speech_requests">앱의 음성 입력 요청에 응답</string>
     <string name="speech_requests_detail">SwiftKey 같은 다른 키보드의 마이크나 앱이 Android에 음성 입력을 요청하면 Hex가 듣고 텍스트를 돌려보냅니다. 처음에는 Android가 사용할 앱을 묻는데, Hex를 선택하고 “항상”을 탭하세요.</string>
     <string name="voice_bar_from_menu">Hex 메뉴의 음성 바</string>
-    <string name="voice_bar_from_menu_detail">Hex 메뉴에 “음성 전용”을 추가합니다. 선택하면 같은 입력란에서 키보드가 작은 받아쓰기 바로 바뀝니다</string>
+    <string name="voice_bar_from_menu_detail">Hex 메뉴에 “음성 전용”을 추가합니다. 선택하면 같은 입력란에서 키보드 대신 작은 받아쓰기 바가 표시됩니다</string>
     <string name="hex_key_left">왼쪽의 Hex 키</string>
     <string name="hex_key_left_detail">길게 눌러 말하는 Hex 키를 추천 표시줄의 왼쪽 끝으로 옮깁니다</string>
     <string name="volume_in_menu">Hex 메뉴의 음량</string>
-    <string name="volume_in_menu_detail">Hex 메뉴에 “음량”을 추가하며, 이를 선택하면 휴대전화의 음량 조절이 열립니다</string>
+    <string name="volume_in_menu_detail">Hex 메뉴에 “음량”을 추가하며, 이를 선택하면 휴대전화의 음량 조절 창이 열립니다</string>
     <string name="key_click_volume">키 클릭음 음량</string>
     <string name="key_click_volume_detail">휴대전화 설정 대신 지정한 음량으로 키 클릭음을 재생합니다. 터치 소리 설정을 따릅니다</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">키 입력 진동 세기</string>
-    <string name="key_vibration_detail">휴대전화 설정 대신 지정한 세기로 키 입력 시 진동합니다. 햅틱 및 터치 피드백 설정을 따릅니다</string>
+    <string name="key_vibration_detail">키를 누를 때 휴대전화의 진동 세기 대신 지정한 세기로 진동합니다. 햅틱 및 터치 피드백 설정을 따릅니다</string>
     <string name="key_vibration_unsupported">이 휴대전화는 진동 세기를 바꿀 수 없으므로 키는 기본 진동을 유지합니다</string>
     <string name="key_vibration_percent">%1$d%%</string>
     <string name="key_colors">키 색상</string>
@@ -302,7 +302,7 @@
     <string name="words_problem_duplicate">이미 이 단어를 바꾸도록 설정되어 있습니다.</string>
     <string name="words_problem_full">목록에는 단어 바꾸기를 1,000개까지 저장할 수 있습니다.</string>
     <string name="words_file">단어 파일</string>
-    <string name="words_file_detail">단어를 열거나 공유하거나 저장합니다</string>
+    <string name="words_file_detail">단어 파일을 열거나 공유·저장합니다</string>
     <string name="words_open">단어 파일 열기…</string>
     <string name="words_open_detail">변경하기 전에 .hexwords 파일이 추가하는 내용을 확인합니다</string>
     <string name="words_export">내보내기</string>
@@ -318,13 +318,13 @@
     <string name="words_sheet_title">파일의 단어</string>
     <string name="words_reading">파일을 읽는 중…</string>
     <string name="words_made_by">파일에 따르면 %1$s에서 만들었습니다</string>
-    <string name="words_newer">더 최신 Hex에서 만든 파일입니다. 이 버전에서 알 수 없는 내용은 제외됩니다.</string>
+    <string name="words_newer">더 새로운 Hex 버전에서 만든 파일입니다. 이 버전이 인식하지 못하는 내용은 제외됩니다.</string>
     <string name="words_turn_on">사용자 단어 목록 켜기</string>
     <string name="words_turn_on_detail">꺼져 있으면 단어는 추가되지만 켜기 전까지 Hex가 사용하지 않습니다.</string>
     <string name="words_part_vocabulary">단어 목록</string>
     <string name="words_count_new">새 항목 %1$d개</string>
-    <string name="words_count_there">이미 있음 %1$d개</string>
-    <string name="words_count_clash">내 항목과 다름 %1$d개</string>
+    <string name="words_count_there">이미 있는 항목 %1$d개</string>
+    <string name="words_count_clash">내 항목과 다른 항목 %1$d개</string>
     <string name="words_more">외 %1$d개</string>
     <string name="words_yours">내 항목: %1$s</string>
     <string name="words_theirs">이 파일: %1$s</string>
@@ -335,13 +335,13 @@
         <item quantity="other">용어 %1$d개는 글자나 숫자가 2개 미만이어서 이 휴대전화에서 사용하기에 너무 짧습니다: %2$s</item>
     </plurals>
     <plurals name="words_not_usable_full">
-        <item quantity="other">이 휴대전화는 용어 100개와 바꾸기 1,000개까지만 저장할 수 있어 %1$d개를 추가하지 못했습니다: %2$s</item>
+        <item quantity="other">이 휴대전화는 용어 100개와 단어 바꾸기 1,000개까지만 저장할 수 있어 %1$d개를 추가하지 못했습니다: %2$s</item>
     </plurals>
     <plurals name="words_not_usable_deletion">
-        <item quantity="other">바꾸기 %1$d개는 내용이 비어 있거나 공백·줄바꿈만 있어서 이 휴대전화에서는 아직 지원하지 않습니다: %2$s</item>
+        <item quantity="other">단어 바꾸기 %1$d개는 내용이 비어 있거나 공백·줄바꿈만 있어서 이 휴대전화에서는 아직 지원하지 않습니다: %2$s</item>
     </plurals>
     <plurals name="words_not_usable_duplicate">
-        <item quantity="other">표기 %1$d개가 파일에서 이미 바꾸는 단어를 반복하므로 첫 번째 것을 사용합니다: %2$s</item>
+        <item quantity="other">표기 %1$d개는 파일에서 이미 바꾸도록 지정된 단어와 겹치므로 첫 번째 항목을 사용합니다: %2$s</item>
     </plurals>
     <string name="words_skipped_title">파일에서 건너뜀</string>
     <string name="words_skipped">%1$d개 건너뜀: %2$s</string>

@@ -16,8 +16,8 @@
     <string name="feedback_window_note">첫 번째 사진은 이 화면을 열었을 때의 Hex 모습입니다. 홈에 표시된 받아쓰기 내용은 제외됩니다.</string>
     <string name="feedback_picture_unreadable">해당 사진을 열 수 없습니다.</string>
     <string name="feedback_email">답장받을 이메일(선택 사항)</string>
-    <string name="feedback_sends_email">전송을 탭하면 Hex가 메시지, 위의 사진, 이메일, Hex 버전과 받아쓰기에 사용하는 언어 및 음성 인식 모델, 휴대전화 모델, Android 버전 및 언어, 이 화면을 연 위치, 그리고 보고서를 하나로 묶는 임의의 설치 ID를 Anomaly의 피드백 수신함(Bellhop)으로 보냅니다. 다른 곳에서 받아쓰거나 입력한 내용은 전송되지 않습니다.</string>
-    <string name="feedback_sends_anonymous">전송을 탭하면 Hex가 메시지, 위의 사진, Hex 버전과 받아쓰기에 사용하는 언어 및 음성 인식 모델, 휴대전화 모델, Android 버전 및 언어, 이 화면을 연 위치를 Anomaly의 피드백 수신함(Bellhop)으로 보냅니다. 이메일이 없으면 익명으로 전송되며, 설치 ID도 전송되지 않고 답변을 받을 수 없습니다. 다른 곳에서 받아쓰거나 입력한 내용은 전송되지 않습니다.</string>
+    <string name="feedback_sends_email">전송을 탭하면 Hex가 메시지, 위의 사진, 이메일, Hex 버전과 받아쓰기에 사용하는 언어 및 음성 인식 모델, 휴대전화 모델, Android 버전 및 언어, 피드백 양식을 연 화면, 그리고 보낸 피드백을 하나로 묶는 임의의 설치 ID를 Anomaly의 피드백 수신함(Bellhop)으로 보냅니다. 다른 곳에서 받아쓰거나 입력한 내용은 전송되지 않습니다.</string>
+    <string name="feedback_sends_anonymous">전송을 탭하면 Hex가 메시지, 위의 사진, Hex 버전과 받아쓰기에 사용하는 언어 및 음성 인식 모델, 휴대전화 모델, Android 버전 및 언어, 피드백 양식을 연 화면을 Anomaly의 피드백 수신함(Bellhop)으로 보냅니다. 이메일이 없으면 익명으로 전송되며, 설치 ID도 전송되지 않고 답변을 받을 수 없습니다. 다른 곳에서 받아쓰거나 입력한 내용은 전송되지 않습니다.</string>
     <string name="feedback_send">전송</string>
     <string name="feedback_sending">전송 중… %1$d%%</string>
     <string name="feedback_retrying">전송 중… 다시 시도하는 중</string>
