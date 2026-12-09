@@ -431,15 +431,7 @@ fn card(ui: &Ui, p: Paint, entry: &Row, new: bool, featured: bool, layer: &mut V
         .min_w(0.0)
         .gap(6.0)
         .center_y()
-        .child(
-            text(entry.title)
-                .key("title")
-                .font(p.k.ty.ui_medium)
-                .color(p.text())
-                .truncate()
-                .shrink()
-                .min_w(0.0),
-        )
+        .child(title_text(p, entry.title).shrink().min_w(0.0))
         .children(tags)
         .child(el().key("spacer").grow(1.0).min_w(8.0))
         .child(lab_switch(p, entry).key(row_key(lab)));
@@ -496,6 +488,20 @@ fn card(ui: &Ui, p: Paint, entry: &Row, new: bool, featured: bool, layer: &mut V
                 c.border_weak
             },
         )
+}
+
+/// A card's title: one line, cut short where it runs out, except in Korean,
+/// whose titles run longer at the same width and may take a second line.
+fn title_text(p: Paint, title: &str) -> El {
+    let label = text(title)
+        .key("title")
+        .font(p.k.ty.ui_medium)
+        .color(p.text());
+    if crate::desktop::i18n::is_korean() {
+        label.no_wrap_ranges(hangul::words(title)).max_lines(2)
+    } else {
+        label.truncate()
+    }
 }
 
 /// How many lines a card's description may take.
