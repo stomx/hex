@@ -7,7 +7,7 @@
 pub(super) fn korean(code: &str) -> Option<&'static str> {
     Some(match code {
         "en" => "영어",
-        "zh" => "중국어(만다린)",
+        "zh" => "표준 중국어",
         "yue" => "광둥어",
         "ja" => "일본어",
         "ko" => "한국어",
@@ -50,7 +50,7 @@ pub(super) fn korean(code: &str) -> Option<&'static str> {
         "fil" => "필리핀어",
         "km" => "크메르어",
         "az" => "아제르바이잔어",
-        "ca" => "카탈루냐어",
+        "ca" => "카탈로니아어",
         "nb" => "노르웨이어(보크몰)",
         "nn" => "노르웨이어(뉘노르스크)",
         "ta" => "타밀어",

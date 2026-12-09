@@ -132,7 +132,7 @@ pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Notes", "메모"),
     ("Verbatim", "그대로"),
     ("Full sentences, fillers trimmed", "온전한 문장, 군말 제거"),
-    ("Texting: lowercase start, no final period", "문자 메시지: 소문자로 시작, 마침표 없음"),
+    ("Texting: lowercase start, no final period", "문자 메시지: 소문자로 시작, 끝에 마침표 없음"),
     ("Short lines, a list for several items", "짧은 줄, 항목이 여럿이면 목록"),
     ("Exact words from the model", "모델이 인식한 그대로의 단어"),
     ("Style", "스타일"),

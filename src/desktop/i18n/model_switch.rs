@@ -60,10 +60,10 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Model switch shortcut", "모델 전환 단축키"),
-    ("Swaps dictation to the other model, and back", "받아쓰기를 다른 모델로 전환하고 다시 되돌립니다"),
+    ("Swaps dictation to the other model, and back", "두 모델 사이에서 받아쓰기를 전환합니다"),
     ("Other model", "다른 모델"),
     ("The model and language the shortcut switches to", "단축키로 전환할 모델과 언어"),
     ("One shortcut swaps dictation to another model and language, and pressing it again swaps back", "단축키 하나로 받아쓰기를 다른 모델과 언어로 전환하고, 다시 누르면 되돌립니다"),
     ("Couldn't switch the speech model: {}", "음성 인식 모델을 전환할 수 없습니다: {}"),
-    ("Couldn't switch the speech model: {} isn't installed", "음성 인식 모델을 전환할 수 없습니다. 설치되지 않음: {}"),
+    ("Couldn't switch the speech model: {} isn't installed", "음성 인식 모델을 전환할 수 없습니다. {} 모델이 설치되어 있지 않습니다."),
 ];

@@ -68,5 +68,5 @@ pub(super) const TURKISH: &[(&str, &str)] = &[
 #[rustfmt::skip]
 pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Meeting events for other apps", "다른 앱용 회의 이벤트"),
-    ("Let apps on this computer see which meeting Hex is recording and when it starts, stops, or fails", "앱이 Hex의 회의 녹음 상태와 시작·중지·실패 시점을 알 수 있습니다"),
+    ("Let apps on this computer see which meeting Hex is recording and when it starts, stops, or fails", "이 컴퓨터의 앱은 Hex가 녹음 중인 회의와 시작·중지·실패 시점을 알 수 있습니다"),
 ];

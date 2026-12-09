@@ -263,7 +263,7 @@ pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Calls", "통화"),
     ("When a call starts", "통화가 시작될 때"),
     ("Apps and websites", "앱 및 웹사이트"),
-    ("Apps and websites show up here after Hex sees a call in them.", "Hex가 앱이나 웹사이트에서 통화를 감지하면 여기에 표시됩니다."),
+    ("Apps and websites show up here after Hex sees a call in them.", "Hex가 통화를 감지한 앱이나 웹사이트가 여기에 표시됩니다."),
     ("A small offer appears beside the menu bar", "메뉴 막대 옆에 녹음 제안이 작게 표시됩니다"),
     ("Recording starts with the call; you'll see it in the menu bar", "통화와 함께 녹음이 시작되며, 메뉴 막대에서 확인할 수 있습니다"),
     ("Start recordings yourself from the menu bar", "메뉴 막대에서 직접 녹음을 시작합니다"),

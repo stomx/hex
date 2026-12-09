@@ -155,7 +155,7 @@ pub(super) const KOREAN: &[(&str, &str)] = &[
     ("Lower", "낮추기"),
     ("Raise", "높이기"),
     ("Indicator follows mouse", "표시기가 마우스를 따라감"),
-    ("Show the dictation indicator next to your mouse pointer instead of at the top or bottom of the screen", "화면 위쪽이나 아래쪽 대신 마우스 포인터 옆에 받아쓰기 표시기를 표시합니다"),
+    ("Show the dictation indicator next to your mouse pointer instead of at the top or bottom of the screen", "화면 위쪽이나 아래쪽 대신 마우스 포인터 옆에 받아쓰기 표시기를 보여 줍니다"),
     ("Liquid Glass HUD", "Liquid Glass HUD"),
     ("Give the dictation HUD and Hex's floating panels a smoked Liquid Glass shell, and a hover button to lock or finish dictation", "HUD와 패널을 스모크 Liquid Glass로 바꾸고 고정·종료 버튼을 추가합니다"),
     ("Lock dictation hands-free", "받아쓰기 핸즈프리 고정"),
